@@ -58,7 +58,7 @@
         app: "BrainMarshal",
         summary: "A development note about arithmetic gates, hero choices, squad growth, and making short math sessions more playable.",
         category: "Math Learning Game",
-        image: "/assets/apps/brainmarshal-hero-select.png?v=20260908",
+        image: "/assets/apps/brainmarshal-hero-84.webp",
         imageAlt: "BrainMarshal hero selection"
       }
     }

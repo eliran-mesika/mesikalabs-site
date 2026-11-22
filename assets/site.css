@@ -10,7 +10,6 @@
   --blue: #1f67d2;
   --red: #b72424;
   --amber: #94600b;
-  --teal: #2f9d92;
   --shadow: 0 18px 44px rgba(17, 24, 39, 0.09);
   --content: 1360px;
 }
@@ -246,7 +245,7 @@ h1 {
 
 .product-index {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 22px 0 0;
   border-top: 1px solid var(--line);
@@ -345,7 +344,7 @@ main section[id] {
 }
 
 .app-grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -360,21 +359,12 @@ main section[id] {
 
 .app-card {
   display: grid;
-  grid-column: span 2;
   grid-template-rows: auto 1fr;
   overflow: clip;
   border-top-width: 4px;
   border-top-style: solid;
   background: #ffffff;
   box-shadow: var(--shadow);
-}
-
-.app-math {
-  grid-column: 2 / span 2;
-}
-
-.app-smartpiece {
-  grid-column: 4 / span 2;
 }
 
 .app-storage {
@@ -391,10 +381,6 @@ main section[id] {
 
 .app-math {
   border-top-color: var(--amber);
-}
-
-.app-smartpiece {
-  border-top-color: var(--teal);
 }
 
 .app-card-top {
@@ -420,10 +406,6 @@ main section[id] {
 
 .app-math .app-card-top {
   background: #0b1424;
-}
-
-.app-smartpiece .app-card-top {
-  background: #1a2522;
 }
 
 .app-card-body {
@@ -466,8 +448,7 @@ main section[id] {
   filter: drop-shadow(0 14px 22px rgba(17, 24, 39, 0.18));
 }
 
-.app-math .app-preview,
-.app-smartpiece .app-preview {
+.app-math .app-preview {
   object-fit: cover;
   object-position: center 22%;
   padding: 0;
@@ -566,10 +547,6 @@ main section[id] {
 
 .app-math .app-kicker {
   color: var(--amber);
-}
-
-.app-smartpiece .app-kicker {
-  color: #257d74;
 }
 
 .latest-heading {
@@ -746,24 +723,6 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-@media (max-width: 1120px) {
-  .app-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .app-card,
-  .app-math,
-  .app-smartpiece {
-    grid-column: auto;
-  }
-
-  .app-smartpiece {
-    grid-column: 1 / -1;
-    width: calc(50% - 11px);
-    justify-self: center;
-  }
-}
-
 @media (max-width: 980px) {
   h1 {
     max-width: 18ch;
@@ -894,11 +853,6 @@ button:focus-visible {
   .post-thumb {
     height: 280px;
     padding-inline: 58px;
-  }
-
-  .app-smartpiece {
-    grid-column: auto;
-    width: 100%;
   }
 
   .apps-section,
