@@ -64,7 +64,32 @@
     }
   ];
 
-  const dateFormatter = new Intl.DateTimeFormat("en", {
+  const hebrew = document.documentElement.lang === "he";
+  if (hebrew) {
+    const localizedCards = new Map(Array.from(feedTarget.querySelectorAll(".post-card"), (card) => [
+      card.dataset.app, card
+    ]));
+    for (const source of sources) {
+      const card = localizedCards.get(source.fallback.app);
+      const link = card.querySelector("h3 a");
+      source.fallback = {
+        title: link.textContent,
+        url: link.href,
+        date: card.dataset.date,
+        app: card.dataset.app,
+        summary: card.querySelector("h3 ~ p").textContent,
+        image: card.querySelector("img").getAttribute("src"),
+        imageAlt: card.querySelector("img").alt
+      };
+      source.url = card.dataset.app === "BrainMarshal"
+        ? "https://brainmarshal.mesikalabs.com/he/blog/feed.json"
+        : null;
+    }
+  }
+
+  const fallbackStatus = hebrew ? "מוצגות הכתבות הזמינות." : "Showing fallback posts while app feeds warm up.";
+  const dateFormatter = new Intl.DateTimeFormat(hebrew ? "he-IL" : "en", {
+    timeZone: "UTC",
     month: "short",
     day: "numeric",
     year: "numeric"
@@ -119,7 +144,7 @@
       : renderedPosts.filter((post) => post.app === activeFilter);
 
     if (renderedPosts.length === 0) {
-      status.textContent = "Showing fallback posts while app feeds warm up.";
+      status.textContent = fallbackStatus;
       return;
     }
 
@@ -131,17 +156,20 @@
       const image = homepageImage ? homepageImage.image : post.image;
       const imageAlt = homepageImage ? homepageImage.imageAlt : post.imageAlt;
 
+      const englishArticle = hebrew && post.app !== "BrainMarshal";
+
       return `
         <article class="post-card" data-app="${escapeHtml(post.app)}">
           ${image ? `<img class="post-thumb" src="${escapeHtml(image)}" alt="${escapeHtml(imageAlt)}" width="414" height="900" loading="lazy" decoding="async">` : ""}
           <p class="post-meta">${escapeHtml(post.app)} / ${escapeHtml(date)}</p>
-          <h3><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></h3>
+          <h3><a href="${escapeHtml(post.url)}"${englishArticle ? ' hreflang="en"' : ""}>${escapeHtml(post.title)}</a></h3>
+          ${englishArticle ? '<span class="post-language">הכתבה באנגלית</span>' : ""}
           <p>${escapeHtml(post.summary)}</p>
         </article>
       `;
     }).join("");
 
-    status.textContent = activeFilter === "all"
+    status.textContent = hebrew ? `מוצגות ${recentPosts.length} כתבות.` : activeFilter === "all"
       ? `Showing ${recentPosts.length} newest posts from app blogs.`
       : `Showing ${recentPosts.length} ${activeFilter} posts.`;
   }
@@ -157,13 +185,13 @@
   });
 
   Promise.allSettled(
-    sources.map((source) => fetch(source.url, { mode: "cors" }).then((response) => {
+    sources.map((source) => source.url ? fetch(source.url, { mode: "cors" }).then((response) => {
       if (!response.ok) {
         throw new Error(`${source.url} returned ${response.status}`);
       }
 
       return response.json();
-    }))
+    }) : Promise.resolve([source.fallback]))
   ).then((results) => {
     const posts = results.flatMap((result, index) => {
       if (result.status === "fulfilled") {
@@ -176,6 +204,6 @@
 
     render(posts);
   }).catch(() => {
-    status.textContent = "Showing fallback posts while app feeds warm up.";
+    status.textContent = fallbackStatus;
   });
 }());

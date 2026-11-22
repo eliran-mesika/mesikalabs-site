@@ -5,6 +5,8 @@
 ## Key Pages
 
 - [MesikaLabs home](https://mesikalabs.com/)
+- [MesikaLabs in Hebrew](https://mesikalabs.com/he/)
+
 - [Storage Cleaner](https://storagecleaner.mesikalabs.com/) - iPhone storage cleaner for duplicate photos, similar shots, screenshots, large videos, and review-before-delete cleanup.
 - [Aura TV](https://auratv.mesikalabs.com/) - IPTV player for Apple and Android devices using user-provided M3U playlists, Xtream-compatible credentials, and EPG/XMLTV guide data. Aura TV does not provide channels, playlists, credentials, or media.
 - [PureShot](https://pureshot.mesikalabs.com/) - no-filter iPhone camera app for natural capture, visible controls, local media handling, and no tracking in the launch app.

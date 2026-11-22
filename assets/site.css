@@ -879,3 +879,30 @@ button:focus-visible {
 
 /* Preserve the full portrait game UI inside the shared app media frame. */
 .app-math .app-preview { object-fit: contain; background: #0b1526; }
+
+.nav-links .language-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #769087;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+[dir="rtl"] h1 {
+  line-height: 1.1;
+}
+
+[dir="rtl"] a[href^="mailto:"],
+[dir="rtl"] .support-card small {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.post-language {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
