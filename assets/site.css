@@ -440,9 +440,18 @@ main section[id] {
   object-fit: contain;
 }
 
+.app-math .app-shot {
+  width: calc((64% - 12px) / 2);
+  height: 100%;
+}
+
+.app-math .app-card-top a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+
 .app-math .app-preview {
-  width: auto;
-  max-width: calc((64% - 12px) / 2);
+  width: 100%;
   object-fit: contain;
   object-position: center;
   padding: 0;
