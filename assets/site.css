@@ -425,9 +425,24 @@ main section[id] {
   filter: drop-shadow(0 14px 22px rgba(17, 24, 39, 0.18));
 }
 
+.app-math .app-roster {
+  display: grid;
+  align-content: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  width: 36%;
+  height: 100%;
+}
+
+.app-math .app-roster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .app-math .app-preview {
   width: auto;
-  max-width: 48%;
+  max-width: calc((64% - 12px) / 2);
   object-fit: contain;
   object-position: center;
   padding: 0;
