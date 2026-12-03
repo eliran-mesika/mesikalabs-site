@@ -58,8 +58,8 @@
         app: "BrainMarshal",
         summary: "A development note about arithmetic gates, hero choices, squad growth, and making short math sessions more playable.",
         category: "Math Learning Game",
-        image: "/assets/apps/brainmarshal-hero-84.webp",
-        imageAlt: "BrainMarshal hero selection"
+        image: "/assets/apps/brainmarshal-hero-112.webp",
+        imageAlt: "The Forest Archer in the hero selection screen"
       }
     }
   ];

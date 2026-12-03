@@ -379,6 +379,9 @@ main section[id] {
 }
 
 .app-math .app-card-top {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
   background: #0b1424;
 }
 
@@ -423,8 +426,10 @@ main section[id] {
 }
 
 .app-math .app-preview {
-  object-fit: cover;
-  object-position: center 22%;
+  width: auto;
+  max-width: 48%;
+  object-fit: contain;
+  object-position: center;
   padding: 0;
   filter: none;
 }
@@ -850,9 +855,6 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 }
-
-/* Preserve the full portrait game UI inside the shared app media frame. */
-.app-math .app-preview { object-fit: contain; background: #0b1526; }
 
 .nav-links .language-switch {
   display: inline-flex;
