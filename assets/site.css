@@ -906,3 +906,20 @@ button:focus-visible {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+@media (min-width: 981px) {
+  #apps .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#games { background: #f8faf7; }
+.word-trail-card { border-top-color: #326453; }
+.word-trail-cover { display: grid; place-items: center; background: #182d39; }
+.word-trail-cover img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.word-trail-product { max-width: 920px; margin: 0 auto; padding: 44px 22px 64px; }
+.word-trail-layout { display: grid; grid-template-columns: 1fr minmax(180px, 270px); align-items: center; gap: clamp(20px, 5vw, 64px); margin-top: 40px; }
+.word-trail-layout h1 { font-size: clamp(2.3rem, 6vw, 4.5rem); }
+.word-trail-layout p { line-height: 1.7; margin-block: 22px; }
+.word-trail-layout img { width: 100%; height: auto; border-radius: 12px; }
+@media (max-width: 640px) {
+  .word-trail-layout { grid-template-columns: 1fr; }
+  .word-trail-layout img { max-width: 250px; justify-self: center; }
+}

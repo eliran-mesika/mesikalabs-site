@@ -1,6 +1,6 @@
 # MesikaLabs
 
-> MesikaLabs is an independent app and game lab building focused public products for storage cleanup, IPTV playback, natural camera capture, and arithmetic practice.
+> MesikaLabs is an independent app and game lab building focused public products for storage cleanup, IPTV playback, natural camera capture, arithmetic practice, and Hebrew word puzzles.
 
 ## Key Pages
 
@@ -11,6 +11,8 @@
 - [Aura TV](https://auratv.mesikalabs.com/) - IPTV player for Apple and Android devices using user-provided M3U playlists, Xtream-compatible credentials, and EPG/XMLTV guide data. Aura TV does not provide channels, playlists, credentials, or media.
 - [PureShot](https://pureshot.mesikalabs.com/) - no-filter iPhone camera app for natural capture, visible controls, local media handling, and no tracking in the launch app.
 - [BrainMarshal](https://brainmarshal.mesikalabs.com/) - math learning game available on iPhone, iPad, and Android with arithmetic gates, squad growth, and short mobile battle runs.
+
+- [Word Trail](https://mesikalabs.com/he/word-trail/) - a Hebrew word adventure with context clues, word gates and squad recruitment.
 
 ## Support Contacts
 
