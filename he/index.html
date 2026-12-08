@@ -21,7 +21,7 @@
   <link rel="alternate" hreflang="x-default" href="https://mesikalabs.com/">
   <link rel="icon" href="/assets/mesikalabs-favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/mesikalabs-touch.png">
-  <link rel="stylesheet" href="/assets/site.css?v=20261204games">
+  <link rel="stylesheet" href="/assets/site.css?v=20261208touch">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -243,12 +243,12 @@
         <p>כתבות מאתרי המוצרים, עם תקצירים בעברית וקישור לכתבה המלאה. לצד כתבות הזמינות באנגלית בלבד מצוינת שפת הקריאה.</p>
       </div>
 
-      <div class="feed-toolbar" aria-label="סינון כתבות לפי מוצר">
-        <button class="filter-chip is-active" type="button" data-feed-filter="all">הכול</button>
-        <button class="filter-chip" type="button" data-feed-filter="Storage Cleaner">Storage Cleaner</button>
-        <button class="filter-chip" type="button" data-feed-filter="Aura TV">Aura TV</button>
-        <button class="filter-chip" type="button" data-feed-filter="PureShot">PureShot</button>
-        <button class="filter-chip" type="button" data-feed-filter="BrainMarshal">BrainMarshal</button>
+      <div class="feed-toolbar" role="group" aria-label="סינון כתבות לפי מוצר">
+        <button class="filter-chip" type="button" aria-pressed="true" data-feed-filter="all">הכול</button>
+        <button class="filter-chip" type="button" aria-pressed="false" data-feed-filter="Storage Cleaner">Storage Cleaner</button>
+        <button class="filter-chip" type="button" aria-pressed="false" data-feed-filter="Aura TV">Aura TV</button>
+        <button class="filter-chip" type="button" aria-pressed="false" data-feed-filter="PureShot">PureShot</button>
+        <button class="filter-chip" type="button" aria-pressed="false" data-feed-filter="BrainMarshal">BrainMarshal</button>
       </div>
       <div class="feed-status" id="feed-status" role="status" aria-live="polite">כל הכתבות</div>
       <div class="post-grid" id="latest-posts" data-feed-target>
@@ -365,6 +365,6 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js?v=20261203gallery" defer></script>
+  <script src="/assets/site.js?v=20261208touch" defer></script>
 </body>
 </html>
