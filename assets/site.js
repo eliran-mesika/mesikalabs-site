@@ -1,9 +1,17 @@
 (function () {
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const updateHeaderHeight = () => {
+      document.documentElement.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
+    };
+    updateHeaderHeight();
+    new ResizeObserver(updateHeaderHeight).observe(header);
+  }
+
   const feedTarget = document.querySelector("[data-feed-target]");
   const status = document.getElementById("feed-status");
   const filterButtons = Array.from(document.querySelectorAll("[data-feed-filter]"));
   let activeFilter = "all";
-  let renderedPosts = [];
 
   if (!feedTarget || !status) {
     return;
@@ -86,6 +94,8 @@
         : null;
     }
   }
+
+  let renderedPosts = sources.map((source) => source.fallback);
 
   const fallbackStatus = hebrew ? "מוצגות הכתבות הזמינות." : "Showing fallback posts while app feeds warm up.";
   const dateFormatter = new Intl.DateTimeFormat(hebrew ? "he-IL" : "en", {
@@ -178,7 +188,7 @@
     button.addEventListener("click", () => {
       activeFilter = button.dataset.feedFilter || "all";
       filterButtons.forEach((item) => {
-        item.classList.toggle("is-active", item === button);
+        item.setAttribute("aria-pressed", String(item === button));
       });
       render(renderedPosts);
     });
