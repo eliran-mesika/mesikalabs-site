@@ -27,7 +27,7 @@
         app: "Storage Cleaner",
         summary: "A practical guide to finding duplicate photos, screenshots, and giant videos without panic-deleting your camera roll.",
         category: "iPhone Storage Cleanup",
-        image: "/assets/apps/storage-cleaner-preview.jpg?v=20260531perf",
+        image: "/assets/apps/storage-cleaner-preview.webp",
         imageAlt: "Storage Cleaner cleanup dashboard thumbnail"
       }
     },
@@ -40,7 +40,7 @@
         app: "Aura TV",
         summary: "A short field guide to playlists, credentials, EPG files, and not confusing a player with a provider.",
         category: "IPTV Player Setup",
-        image: "/assets/apps/aura-tv-preview.jpg?v=20260531perf",
+        image: "/assets/apps/aura-tv-preview.webp",
         imageAlt: "Aura TV live guide thumbnail"
       }
     },
@@ -53,7 +53,7 @@
         app: "PureShot",
         summary: "A note about no-filter natural iPhone capture, direct controls, and not turning every face into plastic wrap.",
         category: "No Filter Camera",
-        image: "/assets/apps/pureshot-preview.jpg?v=20260531perf",
+        image: "/assets/apps/pureshot-preview.webp",
         imageAlt: "PureShot camera controls thumbnail"
       }
     },
@@ -97,7 +97,7 @@
 
   let renderedPosts = sources.map((source) => source.fallback);
 
-  const fallbackStatus = hebrew ? "מוצגות הכתבות הזמינות." : "Showing fallback posts while app feeds warm up.";
+  const fallbackStatus = hebrew ? "מוצגות הכתבות הזמינות." : "Showing available posts.";
   const dateFormatter = new Intl.DateTimeFormat(hebrew ? "he-IL" : "en", {
     timeZone: "UTC",
     month: "short",
@@ -194,26 +194,41 @@
     });
   });
 
-  Promise.allSettled(
-    sources.map((source) => source.url ? fetch(source.url, { mode: "cors" }).then((response) => {
-      if (!response.ok) {
-        throw new Error(`${source.url} returned ${response.status}`);
-      }
+  function loadPosts() {
+    Promise.allSettled(
+      sources.map((source) => source.url ? fetch(source.url, { mode: "cors" }).then((response) => {
+        if (!response.ok) {
+          throw new Error(`${source.url} returned ${response.status}`);
+        }
 
-      return response.json();
-    }) : Promise.resolve([source.fallback]))
-  ).then((results) => {
-    const posts = results.flatMap((result, index) => {
-      if (result.status === "fulfilled") {
-        const normalized = normalizePosts(result.value);
-        return normalized.length > 0 ? normalized : [sources[index].fallback];
-      }
+        return response.json();
+      }) : Promise.resolve([source.fallback]))
+    ).then((results) => {
+      const posts = results.flatMap((result, index) => {
+        if (result.status === "fulfilled") {
+          const normalized = normalizePosts(result.value);
+          return normalized.length > 0 ? normalized : [sources[index].fallback];
+        }
 
-      return [sources[index].fallback];
+        return [sources[index].fallback];
+      });
+
+      render(posts);
+    }).catch(() => {
+      status.textContent = fallbackStatus;
     });
+  }
 
-    render(posts);
-  }).catch(() => {
-    status.textContent = fallbackStatus;
-  });
+  const latestSection = feedTarget.closest("section");
+  if (latestSection && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        loadPosts();
+      }
+    }, { rootMargin: "400px" });
+    observer.observe(latestSection);
+  } else {
+    loadPosts();
+  }
 }());
