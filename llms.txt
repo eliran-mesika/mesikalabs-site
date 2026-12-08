@@ -12,7 +12,9 @@
 - [PureShot](https://pureshot.mesikalabs.com/) - no-filter iPhone camera app for natural capture, visible controls, local media handling, and no tracking in the launch app.
 - [BrainMarshal](https://brainmarshal.mesikalabs.com/) - math learning game available on iPhone, iPad, and Android with arithmetic gates, squad growth, and short mobile battle runs.
 
-- [Word Trail](https://mesikalabs.com/he/word-trail/) - a Hebrew word adventure with context clues, word gates and squad recruitment.
+- [Word Trail (בעקבות המילים)](https://mesikalabs.com/he/word-trail/) - a Hebrew word adventure with context clues, word gates and squad recruitment. [App Store](https://apps.apple.com/il/app/id6838693878).
+- [Word Trail support](https://mesikalabs.com/he/word-trail/support/) - installation and troubleshooting in Hebrew.
+- [Word Trail privacy](https://mesikalabs.com/he/word-trail/privacy/) - device-local progress, advertising and privacy choices in Hebrew.
 
 ## Support Contacts
 
