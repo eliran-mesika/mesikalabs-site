@@ -48,3 +48,11 @@ Optional fields:
 ## BrainMarshal routing
 
 The hub uses BrainMarshal in product navigation, metadata, support/privacy links and the blog filter. The canonical destination is `https://brainmarshal.mesikalabs.com/`. Cloudflare redirects the legacy MathWar hostname with paths and query strings preserved. DNS and HTTPS were verified on 2026-09-08.
+
+## Landing pages
+
+GitHub Pages publishes main at the repository root. With .nojekyll the checked-in static tree is the deployable output. Serve the root with the command above. No package install or cross-repository build is needed. Verify / and /he/ and the pages below before rollout. Public store availability must be checked again before publishing.
+
+Keep /he/word-trail/ as the Hebrew product URL and /word-trail/ as its English counterpart. Preserve /he/word-trail/support/ and /he/word-trail/privacy/. Home and Word Trail share the same release. Keep journal fallbacks in the HTML and the four app feeds in assets/site.js.
+
+Shared CSS and local font licenses are in assets/studio. Compare the shared studio.css with its counterparts before a family-wide change. The static HTML owns its own navigation. There is no remote include.

@@ -1,42 +1,174 @@
 <!doctype html>
 <html lang="he" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>בעקבות המילים (Word Trail) | MesikaLabs</title>
-  <meta name="description" content="משחק הרפתקה בעברית. בוחרים גיבור, פותרים חידות מילים בשערים ומגייסים חברים לחוליה.">
-  <link rel="canonical" href="https://mesikalabs.com/he/word-trail/">
-  <link rel="icon" href="/assets/apps/word-trail-icon-144.webp" type="image/webp">
-  <link rel="stylesheet" href="/assets/site.css?v=20261208rail">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "@id": "https://mesikalabs.com/he/word-trail/#game",
-    "name": "בעקבות המילים",
-    "alternateName": "Word Trail",
-    "url": "https://mesikalabs.com/he/word-trail/",
-    "description": "משחק הרפתקה בעברית. בוחרים גיבור, פותרים חידות מילים בשערים ומגייסים חברים לחוליה.",
-    "inLanguage": "he",
-    "gamePlatform": "iOS",
-    "image": "https://mesikalabs.com/assets/apps/word-trail-icon-144.webp",
-    "publisher": { "@id": "https://mesikalabs.com/#organization" }
-  }
-  </script>
-</head>
-<body>
-  <header class="site-header"><nav class="nav-shell" aria-label="ניווט ראשי">
-    <a class="brand-link" href="/he/"><img class="brand-mark" src="/assets/mesikalabs-mark.svg" width="40" height="25" alt=""><span>MesikaLabs</span></a>
-    <a href="/he/#games">לכל המשחקים</a>
-  </nav></header>
-  <main class="word-trail-product">
-    <div class="word-trail-layout">
-      <div><h1>בעקבות המילים</h1>
-        <p>בחרו גיבור וצאו עם החוליה לדרך. כשתגיעו לשער, מצאו מילה שמתאימה להקשר או הרכיבו מילה מאותיות. תשובה נכונה מגייסת תגבורת, ואחרי טעות אפשר לקרוא את ההסבר ולהמשיך.</p>
-        <div class="app-links"><a class="app-primary-link" href="https://apps.apple.com/il/app/id6838693878">להורדה ב־App Store</a><a href="support/">תמיכה במשחק</a><a href="privacy/">מדיניות פרטיות</a></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="/assets/studio/clue.avif" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="/assets/studio/studio.css" />
+    <link rel="stylesheet" href="/assets/studio/trail.css" />
+    <link rel="preload" href="/assets/studio/rubik-he.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/studio/rubik-body.woff2" as="font" type="font/woff2" crossorigin />
+    <title>בעקבות המילים (Word Trail) | MesikaLabs</title>
+    <meta
+      name="description"
+      content="משחק הרפתקה בעברית. בוחרים גיבור, פותרים חידות מילים בשערים ומגייסים חברים לחוליה."
+    />
+    <meta name="theme-color" content="#091c25" />
+    <link rel="canonical" href="https://mesikalabs.com/he/word-trail/" />
+    <link rel="alternate" hreflang="en" href="https://mesikalabs.com/word-trail/" />
+    <link rel="alternate" hreflang="he" href="https://mesikalabs.com/he/word-trail/" />
+    <link rel="alternate" hreflang="x-default" href="https://mesikalabs.com/he/word-trail/" />
+    <meta property="og:title" content="בעקבות המילים (Word Trail) | MesikaLabs" />
+    <meta
+      property="og:description"
+      content="משחק הרפתקה בעברית. בוחרים גיבור, פותרים חידות מילים בשערים ומגייסים חברים לחוליה."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mesikalabs.com/he/word-trail/" />
+    <meta property="og:image" content="https://mesikalabs.com/assets/apps/word-trail-icon-144.webp" />
+    <meta property="og:image:alt" content="סמל המשחק בעקבות המילים" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/assets/studio/word.webp" type="image/webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "@id": "https://mesikalabs.com/he/word-trail/#game",
+        "name": "בעקבות המילים",
+        "alternateName": "Word Trail",
+        "url": "https://mesikalabs.com/he/word-trail/",
+        "description": "משחק הרפתקה בעברית. בוחרים גיבור, פותרים חידות מילים בשערים ומגייסים חברים לחוליה.",
+        "inLanguage": "he",
+        "gamePlatform": "iOS",
+        "image": "https://mesikalabs.com/assets/apps/word-trail-icon-144.webp",
+        "publisher": { "@id": "https://mesikalabs.com/#organization" },
+        "installUrl": "https://apps.apple.com/il/app/id6838693878"
+      }
+    </script>
+  </head>
+  <body data-game="word">
+    <a class="skip" href="#content">דילוג לתוכן</a>
+    <header class="top">
+      <div class="bar wrap">
+        <a class="brand" dir="ltr" href="/he/"
+          ><svg viewBox="0 0 160 100" aria-hidden="true">
+            <path fill="currentColor" d="M0 43 47 3a3 3 0 0 1 4 0v58L3 99a2 2 0 0 1-3-2Z" />
+            <path fill="#fffdf6" d="m49 2 63 37v58a3 3 0 0 1-3 0L49 61Z" />
+            <path fill="currentColor" d="m111 39 46-37a2 2 0 0 1 3 2v57l-49 37Z" /></svg
+          >MesikaLabs</a
+        >
+        <nav class="nav" aria-label="ניווט ראשי">
+          <a href="/he/#games">משחקים</a><a class="wide" href="#screens">מהמשחק</a
+          ><a class="wide" href="/he/word-trail/support/">תמיכה</a
+          ><a class="locale" href="/word-trail/" hreflang="en" lang="en"
+            ><svg
+              class=""
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4" ry="10" />
+              <path d="M2 12h20" /></svg
+            >English</a
+          >
+        </nav>
       </div>
-      <img src="/assets/apps/word-trail-hero.webp" srcset="/assets/apps/word-trail-hero-320.webp 320w, /assets/apps/word-trail-hero.webp 510w" sizes="(max-width: 640px) min(250px, calc(100vw - 44px)), 270px" width="510" height="1105" alt="יערה הגששת אוחזת במצפן במסך בחירת הגיבור">
-    </div>
-  </main>
-</body>
+    </header>
+    <main id="content">
+      <section class="expedition">
+        <div class="trail wrap">
+          <div>
+            <h1>בעקבות <span>המילים</span></h1>
+            <p class="lead">
+              טלי מגינה על גוזל מפני הברד. מה היא בנתה לו? בוחרים את המילה המתאימה ומגייסים חברים לחוליה.
+            </p>
+            <div class="get">
+              <p class="platform">משחק בעברית לאייפון ולאייפד</p>
+              <div class="actions">
+                <a
+                  class="cta"
+                  data-store="ios"
+                  aria-label="הורדה מה־App Store"
+                  href="https://apps.apple.com/il/app/id6838693878"
+                  ><svg
+                    class=""
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke="none"
+                      fill="currentColor"
+                      d="M17 1c.1 2.1-1.7 4.7-4.4 4.7C12.6 3.5 14.4 1.2 17 1Zm3.8 16.2c-.5 1.6-2.7 5.4-4.8 5.4-1.2 0-2.1-.8-3.6-.8s-2.5.8-3.7.8C6.1 22.6 3 16.8 3 12.5c0-4 2.5-6.5 5.6-6.5 1.6 0 2.9 1 3.9 1 1.1 0 2.6-1.1 4.4-1.1 1.7 0 3.1.8 4 2.1-4.1 2.4-3.9 7.3-.1 9.2Z"
+                    /></svg
+                  ><bdi>App Store</bdi></a
+                >
+              </div>
+            </div>
+          </div>
+          <figure class="scene">
+            <img
+              class="scout"
+              width="330"
+              height="491"
+              src="/assets/studio/yaara.avif"
+              alt="יערה הגששת עם המצפן"
+            /><a class="phone" href="/assets/studio/clue.webp"
+              ><img
+                width="522"
+                height="1130"
+                fetchpriority="high"
+                src="/assets/studio/clue.avif"
+                alt="שער מילים עם ארבע תשובות לבחירה. להגדלת מסך המשחק."
+            /></a>
+          </figure>
+        </div>
+      </section>
+      <section id="screens" class="wrap band story">
+        <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
+        <div>
+          <h2>איזו מילה מתאימה?</h2>
+          <p>בשער מופיעות ארבע אפשרויות. תצפית, מלכודת, מחבוא או מחסה?</p>
+          <details>
+            <summary>לגילוי התשובה</summary>
+            <p>התשובה היא מחסה. היריעה מגינה על הגוזל מפני הברד. התשובה הנכונה מגדילה את הכוח מ־5 ל־15.</p>
+            <a href="/assets/studio/answer.webp"
+              ><img
+                src="/assets/studio/answer.avif"
+                width="442"
+                height="393"
+                loading="lazy"
+                alt="המשחק מסמן את המילה מחסה ומעניק עשרה חיזוקים."
+            /></a>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap foot">
+      <a class="brand" dir="ltr" href="/he/"
+        ><svg viewBox="0 0 160 100" aria-hidden="true">
+          <path fill="currentColor" d="M0 43 47 3a3 3 0 0 1 4 0v58L3 99a2 2 0 0 1-3-2Z" />
+          <path fill="#fffdf6" d="m49 2 63 37v58a3 3 0 0 1-3 0L49 61Z" />
+          <path fill="currentColor" d="m111 39 46-37a2 2 0 0 1 3 2v57l-49 37Z" /></svg
+        >MesikaLabs</a
+      >
+      <nav aria-label="קישורים נוספים">
+        <a href="/he/#games">משחקים</a><a href="/he/#apps">אפליקציות</a
+        ><a href="/he/word-trail/support/">תמיכה</a><a href="/he/word-trail/privacy/">פרטיות</a>
+      </nav>
+    </footer>
+  </body>
 </html>

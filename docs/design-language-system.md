@@ -57,3 +57,7 @@ MesikaLabs public sites should feel like one disciplined product family: static,
 - PureShot remains natural capture, local media handling, and no tracking unless app repo truth changes.
 - BrainMarshal and SmartPiece remain in development unless store state proves public release.
 - ClimbOS remains a local-first climbing companion and must not imply medical advice, injury diagnosis, cloud sync, accounts, or paid features unless verified product truth supports those claims.
+
+## Studio landing pages
+
+For the hub and game entrances, DESIGN.md supersedes the earlier grid and type rules. Local copies of assets/studio/studio.css contain the shared tokens and navigation. Shared gameplay styles in moment.css are identical in the hub and BrainMarshal. Do not hotlink the assets. Keep legal, support and article styles separate.

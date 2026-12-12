@@ -1,0 +1,266 @@
+.rail {
+  background: var(--sheet);
+  border-block: 1px solid var(--line);
+}
+.rail ul {
+  list-style: none;
+  display: flex;
+  padding-block: 23px;
+  gap: 10px;
+  justify-content: space-between;
+  padding-inline: 0;
+}
+.rail a,
+.product,
+.rail-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  font-weight: 750;
+}
+.rail img,
+.product img {
+  border-radius: 22%;
+}
+.rail img {
+  width: 46px;
+}
+.rail a {
+  padding: 5px 3px;
+}
+.rail li:nth-child(4) {
+  border-inline-start: 1px solid #494a56;
+  padding-inline-start: 4%;
+}
+.rail a:hover img,
+.product:hover img {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.list {
+  margin-top: 34px;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 28% 1fr 25%;
+  align-items: center;
+  gap: 4%;
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+}
+.entry h3 {
+  font-size: 26px;
+}
+.entry p {
+  max-width: 38em;
+}
+.product {
+  width: fit-content;
+}
+.entry nav {
+  display: flex;
+  gap: 10px 22px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.entry nav a {
+  font-size: 15px;
+  font-weight: 680;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.entry nav a:first-child {
+  color: var(--accent);
+  gap: 7px;
+}
+.entry nav a:hover {
+  text-decoration-thickness: 2px;
+}
+.entry nav svg {
+  width: 18px;
+}
+.catalog {
+  padding-block: 62px 42px;
+}
+#apps {
+  background: var(--sheet);
+}
+.feed-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-block: 24px 8px;
+}
+.filter-chip {
+  font-weight: 700;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  min-height: 44px;
+}
+.filter-chip[aria-pressed="true"],
+.filter-chip:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.feed-status,
+.post-meta,
+.post-language {
+  font-size: 14px;
+  color: var(--soft);
+}
+.post-grid {
+  display: grid;
+  gap: 24px 42px;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 32px;
+}
+.post-card {
+  border-top: 1px solid var(--line);
+  padding-block: 20px;
+}
+.post-card h3 {
+  font-size: 22px;
+  margin-block: 10px;
+  line-height: 1.3;
+}
+.post-card h3 a {
+  text-decoration: none;
+}
+.post-meta {
+  font-weight: 700;
+  color: var(--accent);
+}
+.post-thumb {
+  float: inline-end;
+  width: 64px;
+  border-radius: 5px;
+  margin-inline-start: 24px;
+}
+.info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+.info h2 {
+  margin-bottom: 22px;
+}
+.info p {
+  font-size: 19px;
+  max-width: 40ch;
+}
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 10px;
+}
+.help a {
+  padding-block: 10px;
+}
+@media (max-width: 1170px) {
+  .rail ul {
+    gap: 19px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  .rail a {
+    font-size: 15px;
+    gap: 9px;
+  }
+  .rail li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .rail li:nth-child(4) {
+    padding-inline-start: 22px;
+  }
+  .rail img {
+    width: 39px;
+  }
+  .entry {
+    grid-template-columns: 30% 1fr 22%;
+  }
+  .entry h3 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 900px) {
+  .entry {
+    grid-template-columns: 33% 1fr;
+    gap: 8px 20px;
+  }
+  .entry nav {
+    grid-column: 2;
+    justify-content: start;
+  }
+  .product img {
+    width: 45px;
+  }
+}
+@media (max-width: 760px) {
+  .rail ul {
+    width: 100%;
+    padding: 13px var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+    gap: 20px;
+  }
+  .rail a {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    min-width: 72px;
+  }
+  .rail img {
+    width: 42px;
+  }
+  .rail a:focus-visible {
+    outline-offset: 1px;
+  }
+  .catalog {
+    padding-block: 36px 16px;
+  }
+  .list {
+    margin-top: 17px;
+  }
+  .entry {
+    display: block;
+    padding-block: 20px 14px;
+  }
+  .entry p {
+    margin-top: 12px;
+  }
+  .entry nav {
+    gap: 4px 16px;
+    margin-top: 4px;
+  }
+  .entry nav a {
+    font-size: 14px;
+  }
+  .post-grid,
+  .info {
+    grid-template-columns: 1fr;
+  }
+  .post-grid {
+    gap: 0;
+  }
+  .post-card h3 {
+    font-size: 19px;
+  }
+  .post-thumb {
+    width: 52px;
+    margin-inline-start: 14px;
+  }
+  .feed-toolbar {
+    gap: 4px 15px;
+    font-size: 14px;
+  }
+  .info p {
+    font-size: 17px;
+  }
+}

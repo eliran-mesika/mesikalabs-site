@@ -42,3 +42,7 @@ Do not edit these paths for public-site changes unless the canonical repo above 
 1. Keep SmartPiece public claims aligned with the Godot runtime repository and do not claim store availability without verified store state.
 2. Keep ClimbOS live as a separate support/legal site; add it to the flagship hub showcase only when product positioning and visual proof are ready.
 3. Keep future cleanup deletion-last: verify canonical ownership, recoverability, and live state before removing local duplicates or Git refs.
+
+## December 2026 portfolio update
+
+The active local checkouts are now under ~/Projects/MesikaLabs. The earlier Repos paths above are historical. Website ownership follows the GitHub remotes in the table. The hub also hosts Word Trail (בעקבות המילים) under /he/word-trail/ and /word-trail/. The Hebrew support and privacy URLs stay in place. SmartPiece has an independent Pages release. Roll out BrainMarshal and SmartPiece before the hub so both /he/ routes resolve. The historical MathWar package and Afterbeat development game have no additional verified current public site.
