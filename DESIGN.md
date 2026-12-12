@@ -7,3 +7,7 @@ The reference for the masthead is the Forest Archer portrait beside three ordere
 Word Trail pairs Yaara's original character selection art with an inspectable portrait puzzle. A reader can reveal the real answer below. Keep the game text in Hebrew.
 
 Use studio.css for the common shell, dark ink, accent, focus, button and type rules. Keep the Hebrew fonts local. Anton is subset for the uppercase titles and sequence numbers. Extend the subset before adding display text. Use the same shared rules in the individual site repos. Ship each root independently. Existing support and privacy paths use their original styling.
+
+## Game switcher
+
+The featured spread starts on BrainMarshal. Keep SmartPiece and Word Trail in HTML templates until interaction. The title, character, three beats, device support and product link move as a unit. The rail remains a set of direct links. Use the same repository-local showcase.js and moment.css as BrainMarshal. Verify left/right drags, vertical scrolling, arrow keys and reduced motion in both languages. Keep the original first spread and all product links usable without script.

@@ -10,9 +10,9 @@
   inset: 0 50% 0 0;
   z-index: -1;
   background:
-    radial-gradient(circle at 86% 60%, #3e355f 0%, transparent 60%),
+    radial-gradient(circle at 86% 60%, var(--glow, #3e355f) 0%, transparent 60%),
     radial-gradient(#ffffff0d 0.8px, transparent 1px) 0 0/6px 6px,
-    #211f35;
+    var(--tone, #211f35);
 }
 :dir(rtl).feature:before {
   inset: 0 0 0 50%;
@@ -277,14 +277,17 @@
   }
 }
 @media (max-width: 760px) {
+  .showcase {
+    --portrait-height: 255px;
+  }
   .feature:before {
     inset: 0 0 auto;
-    height: 255px;
+    height: var(--portrait-height);
   }
   .spread {
     grid-template-columns: 50% 50%;
     min-height: 0;
-    grid-template-rows: 255px auto auto;
+    grid-template-rows: var(--portrait-height) auto auto;
   }
   :dir(rtl).feature:before {
     inset: 0 0 auto;
@@ -292,7 +295,7 @@
   .portrait {
     inset-inline-start: 46%;
     width: 59.55%;
-    height: 255px;
+    height: var(--portrait-height);
   }
   .intro {
     align-self: center;
@@ -374,21 +377,20 @@
   }
 }
 @media (max-width: 550px) {
+  .showcase {
+    --portrait-height: 230px;
+  }
   .wordmark {
     font-size: 55px;
   }
   .hook {
     font-size: 18px;
   }
-  .spread {
-    grid-template-rows: 230px auto auto;
-  }
-  .feature:before,
-  .portrait {
-    height: 230px;
-  }
 }
 @media (max-width: 440px) {
+  .showcase {
+    --portrait-height: 215px;
+  }
   .wordmark {
     font-size: 48px;
   }
@@ -402,13 +404,6 @@
   }
   .frames b {
     font-size: 16px;
-  }
-  .spread {
-    grid-template-rows: 215px auto auto;
-  }
-  .feature:before,
-  .portrait {
-    height: 215px;
   }
 }
 @media (max-width: 370px) {
@@ -481,5 +476,196 @@
   .frames li span,
   .frames li:first-child span {
     gap: 5px;
+  }
+}
+
+/* Each spread moves as a unit. The controls stay put when the artwork changes. */
+.showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+}
+.showcase .feature {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.showcase.ready {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.showcase.ready img {
+  -webkit-user-drag: none;
+}
+.showcase.dragging {
+  cursor: grabbing;
+}
+.showcase .feature[inert] {
+  pointer-events: none;
+}
+.cast-name {
+  font-weight: 800;
+  font-size: clamp(14px, 1.36vw, 21px);
+  color: var(--accent);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.selector {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.switcher {
+  position: absolute;
+  bottom: 24px;
+  inset-inline-start: 45%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  background: #0e101afa;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 1px #ffffff38,
+    0 3px 14px #0004;
+  color: white;
+  pointer-events: auto;
+}
+:dir(rtl).switcher {
+  transform: translateX(50%);
+}
+.switcher button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  width: 48px;
+  height: 46px;
+  border-radius: 50%;
+}
+.switcher button:active {
+  color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .switcher button:hover {
+    color: var(--accent);
+    background: #ffffff14;
+  }
+}
+.switcher button:first-child svg,
+:dir(rtl).switcher button:last-child svg {
+  transform: scaleX(-1);
+}
+:dir(rtl).switcher button:first-child svg {
+  transform: none;
+}
+.positions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.positions i {
+  width: 6px;
+  height: 6px;
+  background: #a0a4b3;
+  border-radius: 9px;
+}
+.positions .selected {
+  width: 19px;
+  background: var(--accent);
+}
+.announcement {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+}
+.feature.commander {
+  --tone: #132746;
+  --glow: #264f79;
+  --accent: #88d4ff;
+}
+.feature.vanguard {
+  --tone: #102d31;
+  --glow: #245858;
+  --accent: #84e7cf;
+}
+.feature.rocketeer {
+  --tone: #381e23;
+  --glow: #763d27;
+  --accent: #ffb167;
+}
+.feature.voyage {
+  --tone: #09212b;
+  --glow: #244d57;
+  --accent: #ffc367;
+}
+.feature.expedition {
+  --tone: #0b2d2f;
+  --glow: #165658;
+  --accent: #ffda7b;
+}
+.feature:is(.voyage, .expedition) .frames picture {
+  background: #112934;
+}
+.feature:is(.voyage, .expedition) .frames img {
+  width: 100%;
+  inset-inline-start: 0;
+}
+.feature.voyage .frames li:first-child img {
+  object-fit: cover;
+}
+.feature.voyage .frames li:nth-child(n + 2) img,
+.feature.expedition .frames li:nth-child(2) img {
+  object-fit: contain;
+}
+.feature.expedition .wordmark:lang(he) {
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: clamp(54px, 6.7vw, 96px);
+  transform: none;
+  line-height: 1.02;
+  padding: 0;
+}
+@media (max-width: 959px) {
+  .switcher {
+    inset-inline-start: 46%;
+    bottom: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .selector {
+    height: var(--portrait-height);
+  }
+  .switcher {
+    bottom: 9px;
+    inset-inline-start: 72%;
+  }
+  .switcher button {
+    height: 44px;
+    width: 44px;
+  }
+  .positions {
+    gap: 4px;
+  }
+  .positions i {
+    width: 5px;
+    height: 5px;
+  }
+  .positions .selected {
+    width: 15px;
+  }
+  .cast-name {
+    margin-bottom: 9px;
+  }
+  .feature.expedition .wordmark:lang(he) {
+    font-size: clamp(36px, 10.7vw, 59px);
   }
 }

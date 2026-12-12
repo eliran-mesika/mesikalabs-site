@@ -12,7 +12,7 @@
       fetchpriority="high"
     />
     <link rel="stylesheet" href="/assets/studio/studio.css" />
-    <link rel="stylesheet" href="/assets/studio/moment.css" />
+    <link rel="stylesheet" href="/assets/studio/moment.css?v=2" />
     <link rel="stylesheet" href="/assets/studio/hub.css" />
     <link rel="preload" href="/assets/studio/rubik-he.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/studio/rubik-body.woff2" as="font" type="font/woff2" crossorigin />
@@ -151,75 +151,243 @@
       </div>
     </header>
     <main id="content">
-      <section class="feature" id="gameplay" aria-labelledby="hero-title">
-        <div class="wrap spread">
-          <div class="intro">
-            <h1 id="hero-title" dir="ltr" lang="en" aria-label="BrainMarshal" class="wordmark">
-              Brain<span>Marshal</span>
-            </h1>
-            <p class="hook">תשובה נכונה. <span>עוד עשרה קשתים.</span></p>
-          </div>
-          <picture class="portrait"
-            ><source media="(min-width:761px)" srcset="/assets/studio/archer-lg.avif" />
-            <img
-              fetchpriority="high"
-              src="/assets/studio/archer.avif"
-              width="360"
-              height="422"
-              alt="קשתית היער במסך בחירת הגיבורים"
-          /></picture>
-          <ol class="frames" aria-label="שלושה רגעים בריצה אחת">
-            <li>
-              <picture class="still"
-                ><source media="(min-width:761px)" srcset="/assets/studio/solve-lg.avif" />
-                <img
-                  src="/assets/studio/solve.avif"
-                  width="252"
-                  height="148"
-                  alt="חמש כפול שש וארבע תשובות לבחירה" /></picture
-              ><span><b aria-hidden="true">01</b><bdi dir="ltr">5 × 6 = ?</bdi></span>
-            </li>
-            <li>
-              <picture class="still"
-                ><source media="(min-width:761px)" srcset="/assets/studio/ranks-lg.avif" />
-                <img
-                  src="/assets/studio/ranks.avif"
-                  width="252"
-                  height="192"
-                  alt="קשתים מצטרפים לחוליה" /></picture
-              ><span><b aria-hidden="true">02</b>מ־11 ל־21</span>
-            </li>
-            <li>
-              <picture class="still"
-                ><source media="(min-width:761px)" srcset="/assets/studio/wave-lg.avif" />
-                <img
-                  src="/assets/studio/wave.avif"
-                  width="252"
-                  height="147"
-                  alt="אויבים נושאי מגינים מתקרבים לחוליה" /></picture
-              ><span><b aria-hidden="true">03</b>גל ראשון</span>
-            </li>
-          </ol>
-          <div class="conversion">
-            <p class="platform">לאייפון, לאייפד ולאנדרואיד</p>
-            <div class="actions">
-              <a class="cta" href="https://brainmarshal.mesikalabs.com/he/"
-                >לעמוד המשחק<svg
-                  class="arrow"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                >
-                  <path d="M3 12h17m-7-7 7 7-7 7" /></svg
-              ></a>
+      <section class="showcase" id="gameplay" aria-label="משחקים נבחרים">
+        <div class="feature" data-name="BrainMarshal">
+          <div class="wrap spread">
+            <div class="intro">
+              <h1 id="hero-title" dir="ltr" lang="en" aria-label="BrainMarshal" class="wordmark">
+                Brain<span>Marshal</span>
+              </h1>
+              <p class="hook">תשובה נכונה. <span>עוד עשרה קשתים.</span></p>
+            </div>
+            <picture class="portrait"
+              ><source media="(min-width:761px)" srcset="/assets/studio/archer-lg.avif" />
+              <img
+                fetchpriority="high"
+                src="/assets/studio/archer.avif"
+                width="360"
+                height="422"
+                alt="קשתית היער במסך בחירת הגיבורים"
+            /></picture>
+            <ol class="frames" aria-label="שלושה רגעים בריצה אחת">
+              <li>
+                <picture class="still"
+                  ><source media="(min-width:761px)" srcset="/assets/studio/solve-lg.avif" />
+                  <img
+                    src="/assets/studio/solve.avif"
+                    width="252"
+                    height="148"
+                    alt="חמש כפול שש וארבע תשובות לבחירה" /></picture
+                ><span><b aria-hidden="true">01</b><bdi dir="ltr">5 × 6 = ?</bdi></span>
+              </li>
+              <li>
+                <picture class="still"
+                  ><source media="(min-width:761px)" srcset="/assets/studio/ranks-lg.avif" />
+                  <img
+                    src="/assets/studio/ranks.avif"
+                    width="252"
+                    height="192"
+                    alt="קשתים מצטרפים לחוליה" /></picture
+                ><span><b aria-hidden="true">02</b>מ־11 ל־21</span>
+              </li>
+              <li>
+                <picture class="still"
+                  ><source media="(min-width:761px)" srcset="/assets/studio/wave-lg.avif" />
+                  <img
+                    src="/assets/studio/wave.avif"
+                    width="252"
+                    height="147"
+                    alt="אויבים נושאי מגינים מתקרבים לחוליה" /></picture
+                ><span><b aria-hidden="true">03</b>גל ראשון</span>
+              </li>
+            </ol>
+            <div class="conversion">
+              <p class="platform">לאייפון, לאייפד ולאנדרואיד</p>
+              <div class="actions">
+                <a class="cta" href="https://brainmarshal.mesikalabs.com/he/"
+                  >לעמוד המשחק<svg
+                    class="arrow"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
             </div>
           </div>
+        </div>
+        <template
+          ><div class="feature voyage" data-name="SmartPiece">
+            <div class="wrap spread">
+              <div class="intro">
+                <h2 class="wordmark" dir="ltr" lang="en" aria-label="SmartPiece">Smart<span>Piece</span></h2>
+                <p class="hook">פתרו תרגיל. <span>נצחו בדו־קרב.</span></p>
+              </div>
+              <picture class="portrait"
+                ><source media="(min-width:761px)" srcset="/assets/studio/tavi-lg.avif" />
+                <img width="360" height="423" src="/assets/studio/tavi.avif" alt="טאבי מטפסת על תורן הספינה"
+              /></picture>
+              <ol class="frames" aria-label="שלושה רגעים מהמשחק">
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/jumble-lg.avif" />
+                    <img
+                      width="252"
+                      height="168"
+                      src="/assets/studio/jumble.avif"
+                      alt="גנרל ג׳אמבל שומר על המצפן השבור" /></picture
+                  ><span><b aria-hidden="true">01</b>דו־קרב</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/division-he-lg.avif" />
+                    <img
+                      width="252"
+                      height="75"
+                      src="/assets/studio/division-he.avif"
+                      alt="תרגיל חילוק" /></picture
+                  ><span><b aria-hidden="true">02</b><bdi dir="ltr">20 ÷ 4</bdi></span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/book-he-lg.avif" />
+                    <img
+                      width="252"
+                      height="115"
+                      src="/assets/studio/book-he.avif"
+                      alt="שלוש תשובות נכונות ביומן המשפחה" /></picture
+                  ><span><b aria-hidden="true">03</b>יומן המסע</span>
+                </li>
+              </ol>
+              <div class="conversion">
+                <p class="platform">לאייפון ולאייפד</p>
+                <div class="actions">
+                  <a class="cta" href="https://smartpiece.mesikalabs.com/he/"
+                    >לעמוד המשחק<svg
+                      class="arrow"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </div>
+            </div></div></template
+        ><template
+          ><div class="feature expedition" data-name="בעקבות המילים">
+            <div class="wrap spread">
+              <div class="intro">
+                <h2 class="wordmark" dir="rtl" lang="he" aria-label="בעקבות המילים">
+                  בעקבות<span>המילים</span>
+                </h2>
+                <p class="hook">מילה אחת. <span>עוד עשרה לצוות.</span></p>
+              </div>
+              <picture class="portrait"
+                ><source media="(min-width:761px)" srcset="/assets/studio/trail-yaara-lg.avif" />
+                <img width="360" height="422" src="/assets/studio/trail-yaara.avif" alt="יערה הגששת"
+              /></picture>
+              <ol class="frames" aria-label="שלושה רגעים מהמשחק">
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail-clue-lg.avif" />
+                    <img
+                      width="252"
+                      height="69"
+                      src="/assets/studio/trail-clue.avif"
+                      alt="טלי הגנה על גוזל מהברד. מה היא בנתה לו?" /></picture
+                  ><span><b aria-hidden="true">01</b>הרמז</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail-answer-lg.avif" />
+                    <img
+                      width="252"
+                      height="107"
+                      src="/assets/studio/trail-answer.avif"
+                      alt="המילה הנכונה מסומנת בירוק" /></picture
+                  ><span><b aria-hidden="true">02</b><bdi lang="he">מחסה</bdi></span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail-team-lg.avif" />
+                    <img
+                      width="252"
+                      height="169"
+                      src="/assets/studio/trail-team.avif"
+                      alt="החוליה גדלה מחמישה לחמישה עשר" /></picture
+                  ><span><b aria-hidden="true">03</b>מ־5 ל־15</span>
+                </li>
+              </ol>
+              <div class="conversion">
+                <p class="platform">לאייפון ולאייפד</p>
+                <div class="actions">
+                  <a class="cta" href="/he/word-trail/"
+                    >לעמוד המשחק<svg
+                      class="arrow"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 12h17m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </div>
+            </div></div
+        ></template>
+        <div class="wrap selector" hidden>
+          <div class="switcher">
+            <button type="button" data-step="-1" aria-label="המשחק הקודם">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg></button
+            ><span class="positions" aria-hidden="true"><i class="selected"></i><i></i><i></i></span
+            ><button type="button" data-step="1" aria-label="המשחק הבא">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <span class="announcement" role="status" aria-atomic="true"></span>
         </div>
       </section>
       <nav class="rail" aria-label="כל המוצרים">
@@ -550,5 +718,6 @@
       </nav>
     </footer>
     <script defer src="/assets/site.js?v=20261212"></script>
+    <script defer src="/assets/studio/showcase.js"></script>
   </body>
 </html>
