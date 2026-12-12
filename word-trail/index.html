@@ -3,9 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href="/assets/studio/clue.avif" as="image" fetchpriority="high" />
+
+    <link
+      rel="preload"
+      as="image"
+      media="(max-width:760px)"
+      href="/assets/studio/trail-yaara.avif"
+      fetchpriority="high"
+    />
     <link rel="stylesheet" href="/assets/studio/studio.css" />
-    <link rel="stylesheet" href="/assets/studio/trail.css" />
+    <link rel="stylesheet" href="/assets/studio/moment.css?v=2" />
+    <link rel="stylesheet" href="/assets/studio/cast.css" />
+    <link rel="stylesheet" href="/assets/studio/trail.css?v=2" />
     <link rel="preload" href="/assets/studio/anton.woff2" as="font" type="font/woff2" crossorigin />
     <title>Word Trail | A Hebrew word adventure by MesikaLabs</title>
     <meta
@@ -81,15 +90,61 @@
       </div>
     </header>
     <main id="content">
-      <section class="expedition">
-        <div class="trail wrap">
-          <div>
-            <h1>Word <span>Trail</span></h1>
-            <p class="lead">
-              Tali covers a chick to keep the hail off. What has she built? Pick the Hebrew word that fits to
-              grow your squad.
-            </p>
-            <div class="get">
+      <section class="showcase" id="gameplay" aria-label="Choose your hero in Word Trail">
+        <div
+          class="feature expedition"
+          data-name="Yaara"
+          data-hero="yaara"
+          data-clip="/assets/studio/trail/yaara.mp4"
+        >
+          <div class="wrap spread">
+            <div class="intro">
+              <p class="cast-name">Yaara</p>
+              <h1 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h1>
+              <p class="hook">One Hebrew word. <span>Ten new recruits.</span></p>
+            </div>
+            <picture class="portrait"
+              ><source media="(min-width:761px)" srcset="/assets/studio/trail-yaara-lg.avif" />
+              <img
+                width="360"
+                height="422"
+                fetchpriority="high"
+                src="/assets/studio/trail-yaara.avif"
+                alt="Yaara"
+            /></picture>
+            <ol class="frames" aria-label="Three moments from the game">
+              <li>
+                <picture class="still"
+                  ><source media="(min-width:761px)" srcset="/assets/studio/trail-clue-lg.avif" />
+                  <img
+                    width="252"
+                    height="69"
+                    src="/assets/studio/trail-clue.avif"
+                    alt="A chick needs cover from the hail" /></picture
+                ><span><b aria-hidden="true">01</b>The clue</span>
+              </li>
+              <li>
+                <picture class="still"
+                  ><source media="(min-width:761px)" srcset="/assets/studio/trail/words-lg.avif" />
+                  <img
+                    width="252"
+                    height="104"
+                    src="/assets/studio/trail/words.avif"
+                    alt="Four Hebrew word choices" /></picture
+                ><span><b aria-hidden="true">02</b>Pick a word</span>
+              </li>
+              <li>
+                <picture class="still"
+                  ><source media="(min-width:761px)" srcset="/assets/studio/trail-team-lg.avif" />
+                  <img
+                    width="252"
+                    height="169"
+                    src="/assets/studio/trail-team.avif"
+                    alt="Yaara leads the larger squad" /></picture
+                ><span><b aria-hidden="true">03</b>5 to 15</span>
+              </li>
+            </ol>
+            <div class="conversion">
               <p class="platform">iPhone &amp; iPad · Played in Hebrew</p>
               <div class="actions">
                 <a
@@ -117,48 +172,359 @@
                   ><bdi>App Store</bdi></a
                 >
               </div>
+              <a class="watch" data-demo href="/assets/studio/trail/yaara.mp4"
+                ><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M6 3v18l14-9Z" /></svg
+                >Watch gameplay · 10s</a
+              >
             </div>
           </div>
-          <figure class="scene">
-            <img
-              class="scout"
-              width="330"
-              height="491"
-              src="/assets/studio/yaara.avif"
-              alt="Yaara with her compass"
-            /><a class="phone" href="/assets/studio/clue.webp"
+        </div>
+        <template
+          ><div
+            class="feature expedition"
+            data-name="Uri"
+            data-hero="uri"
+            data-clip="/assets/studio/trail/uri.mp4"
+          >
+            <div class="wrap spread">
+              <div class="intro">
+                <p class="cast-name">Uri</p>
+                <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h2>
+                <p class="hook">One Hebrew word. <span>Ten new recruits.</span></p>
+              </div>
+              <picture class="portrait"
+                ><source media="(min-width:761px)" srcset="/assets/studio/trail/uri-lg.avif" />
+                <img width="360" height="422" loading="lazy" src="/assets/studio/trail/uri.avif" alt="Uri"
+              /></picture>
+              <ol class="frames" aria-label="Three moments from the game">
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail-clue-lg.avif" />
+                    <img
+                      width="252"
+                      height="69"
+                      loading="lazy"
+                      src="/assets/studio/trail-clue.avif"
+                      alt="A chick needs cover from the hail" /></picture
+                  ><span><b aria-hidden="true">01</b>The clue</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/words-lg.avif" />
+                    <img
+                      width="252"
+                      height="104"
+                      loading="lazy"
+                      src="/assets/studio/trail/words.avif"
+                      alt="Four Hebrew word choices" /></picture
+                  ><span><b aria-hidden="true">02</b>Pick a word</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/uri-team-lg.avif" />
+                    <img
+                      width="252"
+                      height="169"
+                      loading="lazy"
+                      src="/assets/studio/trail/uri-team.avif"
+                      alt="Uri leads the larger squad" /></picture
+                  ><span><b aria-hidden="true">03</b>5 to 15</span>
+                </li>
+              </ol>
+            </div>
+          </div></template
+        ><template
+          ><div
+            class="feature expedition"
+            data-name="Tamar"
+            data-hero="tamar"
+            data-clip="/assets/studio/trail/tamar.mp4"
+          >
+            <div class="wrap spread">
+              <div class="intro">
+                <p class="cast-name">Tamar</p>
+                <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h2>
+                <p class="hook">One Hebrew word. <span>Ten new recruits.</span></p>
+              </div>
+              <picture class="portrait"
+                ><source media="(min-width:761px)" srcset="/assets/studio/trail/tamar-lg.avif" />
+                <img
+                  width="360"
+                  height="422"
+                  loading="lazy"
+                  src="/assets/studio/trail/tamar.avif"
+                  alt="Tamar"
+              /></picture>
+              <ol class="frames" aria-label="Three moments from the game">
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail-clue-lg.avif" />
+                    <img
+                      width="252"
+                      height="69"
+                      loading="lazy"
+                      src="/assets/studio/trail-clue.avif"
+                      alt="A chick needs cover from the hail" /></picture
+                  ><span><b aria-hidden="true">01</b>The clue</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/words-lg.avif" />
+                    <img
+                      width="252"
+                      height="104"
+                      loading="lazy"
+                      src="/assets/studio/trail/words.avif"
+                      alt="Four Hebrew word choices" /></picture
+                  ><span><b aria-hidden="true">02</b>Pick a word</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/tamar-team-lg.avif" />
+                    <img
+                      width="252"
+                      height="169"
+                      loading="lazy"
+                      src="/assets/studio/trail/tamar-team.avif"
+                      alt="Tamar leads the larger squad" /></picture
+                  ><span><b aria-hidden="true">03</b>5 to 15</span>
+                </li>
+              </ol>
+            </div>
+          </div></template
+        ><template
+          ><div
+            class="feature expedition"
+            data-name="Noa"
+            data-hero="noa"
+            data-clip="/assets/studio/trail/noa.mp4"
+          >
+            <div class="wrap spread">
+              <div class="intro">
+                <p class="cast-name">Noa</p>
+                <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h2>
+                <p class="hook">One Hebrew word. <span>Ten new recruits.</span></p>
+              </div>
+              <picture class="portrait"
+                ><source media="(min-width:761px)" srcset="/assets/studio/trail/noa-lg.avif" />
+                <img width="360" height="422" loading="lazy" src="/assets/studio/trail/noa.avif" alt="Noa"
+              /></picture>
+              <ol class="frames" aria-label="Three moments from the game">
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail-clue-lg.avif" />
+                    <img
+                      width="252"
+                      height="69"
+                      loading="lazy"
+                      src="/assets/studio/trail-clue.avif"
+                      alt="A chick needs cover from the hail" /></picture
+                  ><span><b aria-hidden="true">01</b>The clue</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/words-lg.avif" />
+                    <img
+                      width="252"
+                      height="104"
+                      loading="lazy"
+                      src="/assets/studio/trail/words.avif"
+                      alt="Four Hebrew word choices" /></picture
+                  ><span><b aria-hidden="true">02</b>Pick a word</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/noa-team-lg.avif" />
+                    <img
+                      width="252"
+                      height="169"
+                      loading="lazy"
+                      src="/assets/studio/trail/noa-team.avif"
+                      alt="Noa leads the larger squad" /></picture
+                  ><span><b aria-hidden="true">03</b>5 to 15</span>
+                </li>
+              </ol>
+            </div>
+          </div></template
+        >
+        <div class="wrap selector" hidden>
+          <div class="switcher">
+            <button type="button" data-step="-1" aria-label="Previous hero">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg></button
+            ><span class="positions" aria-hidden="true"><i class="selected"></i><i></i><i></i><i></i></span
+            ><button type="button" data-step="1" aria-label="Next hero">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <span class="announcement" role="status" aria-atomic="true"></span>
+        </div>
+      </section>
+      <noscript
+        ><nav class="wrap clips" aria-label="Watch gameplay · 10s">
+          Watch gameplay · 10s <a href="/assets/studio/trail/yaara.mp4">Yaara</a>
+          <a href="/assets/studio/trail/uri.mp4">Uri</a> <a href="/assets/studio/trail/tamar.mp4">Tamar</a>
+          <a href="/assets/studio/trail/noa.mp4">Noa</a>
+        </nav></noscript
+      >
+      <div id="screens">
+        <section class="wrap band story">
+          <div>
+            <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
+            <h2>Which word fits?</h2>
+            <p>Read the clue at the gate. Choose between a lookout, a trap, a hiding place and a shelter.</p>
+            <details>
+              <summary>Reveal the answer</summary>
+              <p>
+                The word is <bdi lang="he">מחסה</bdi>, a shelter from the hail. This answer takes the squad
+                from 5 to 15.
+              </p>
+              <a href="/assets/studio/answer.webp"
+                ><img
+                  src="/assets/studio/answer.avif"
+                  width="442"
+                  height="393"
+                  loading="lazy"
+                  alt="The game highlights מחסה and awards ten reinforcements."
+              /></a>
+            </details>
+          </div>
+          <a class="phone" href="/assets/studio/clue.webp"
+            ><picture
+              ><source media="(max-width:760px)" srcset="/assets/studio/trail/yaara-gate.avif" />
+              <img
+                width="522"
+                height="1130"
+                loading="lazy"
+                src="/assets/studio/clue.avif"
+                alt="A Hebrew word gate with Yaara. Open the full screen." /></picture
+          ></a>
+        </section>
+      </div>
+      <template id="sample-uri"
+        ><section class="wrap band story">
+          <div>
+            <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
+            <h2>Which word fits?</h2>
+            <p>Read the clue at the gate. Choose between a lookout, a trap, a hiding place and a shelter.</p>
+            <details>
+              <summary>Reveal the answer</summary>
+              <p>
+                The word is <bdi lang="he">מחסה</bdi>, a shelter from the hail. This answer takes the squad
+                from 5 to 15.
+              </p>
+              <a href="/assets/studio/trail/uri-answer.webp"
+                ><img
+                  src="/assets/studio/answer.avif"
+                  width="442"
+                  height="393"
+                  loading="lazy"
+                  alt="The game highlights מחסה and awards ten reinforcements."
+              /></a>
+            </details>
+          </div>
+          <a class="phone" href="/assets/studio/trail/uri-gate.webp"
+            ><picture
               ><img
                 width="522"
                 height="1130"
-                fetchpriority="high"
-                src="/assets/studio/clue.avif"
-                alt="A Hebrew word gate with four choices. Open the full screen."
-            /></a>
-          </figure>
-        </div>
-      </section>
-      <section id="screens" class="wrap band story">
-        <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
-        <div>
-          <h2>Which word fits?</h2>
-          <p>Read the clue at the gate. Choose between a lookout, a trap, a hiding place and a shelter.</p>
-          <details>
-            <summary>Reveal the answer</summary>
-            <p>
-              The word is <bdi lang="he">מחסה</bdi>, a shelter from the hail. This answer takes the squad from
-              5 to 15.
-            </p>
-            <a href="/assets/studio/answer.webp"
-              ><img
-                src="/assets/studio/answer.avif"
-                width="442"
-                height="393"
                 loading="lazy"
-                alt="The game highlights מחסה and awards ten reinforcements."
-            /></a>
-          </details>
-        </div>
-      </section>
+                src="/assets/studio/trail/uri-gate.avif"
+                alt="A Hebrew word gate with Uri. Open the full screen." /></picture
+          ></a></section></template
+      ><template id="sample-tamar"
+        ><section class="wrap band story">
+          <div>
+            <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
+            <h2>Which word fits?</h2>
+            <p>Read the clue at the gate. Choose between a lookout, a trap, a hiding place and a shelter.</p>
+            <details>
+              <summary>Reveal the answer</summary>
+              <p>
+                The word is <bdi lang="he">מחסה</bdi>, a shelter from the hail. This answer takes the squad
+                from 5 to 15.
+              </p>
+              <a href="/assets/studio/trail/tamar-answer.webp"
+                ><img
+                  src="/assets/studio/answer.avif"
+                  width="442"
+                  height="393"
+                  loading="lazy"
+                  alt="The game highlights מחסה and awards ten reinforcements."
+              /></a>
+            </details>
+          </div>
+          <a class="phone" href="/assets/studio/trail/tamar-gate.webp"
+            ><picture
+              ><img
+                width="522"
+                height="1130"
+                loading="lazy"
+                src="/assets/studio/trail/tamar-gate.avif"
+                alt="A Hebrew word gate with Tamar. Open the full screen." /></picture
+          ></a></section></template
+      ><template id="sample-noa"
+        ><section class="wrap band story">
+          <div>
+            <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
+            <h2>Which word fits?</h2>
+            <p>Read the clue at the gate. Choose between a lookout, a trap, a hiding place and a shelter.</p>
+            <details>
+              <summary>Reveal the answer</summary>
+              <p>
+                The word is <bdi lang="he">מחסה</bdi>, a shelter from the hail. This answer takes the squad
+                from 5 to 15.
+              </p>
+              <a href="/assets/studio/trail/noa-answer.webp"
+                ><img
+                  src="/assets/studio/answer.avif"
+                  width="442"
+                  height="393"
+                  loading="lazy"
+                  alt="The game highlights מחסה and awards ten reinforcements."
+              /></a>
+            </details>
+          </div>
+          <a class="phone" href="/assets/studio/trail/noa-gate.webp"
+            ><picture
+              ><img
+                width="522"
+                height="1130"
+                loading="lazy"
+                src="/assets/studio/trail/noa-gate.avif"
+                alt="A Hebrew word gate with Noa. Open the full screen." /></picture
+          ></a></section
+      ></template>
+      <dialog id="player" aria-labelledby="clip-title">
+        <form method="dialog"><strong id="clip-title">Word Trail</strong><button>Close</button></form>
+        <video controls playsinline preload="none" aria-describedby="clip-info"></video>
+        <p id="clip-info">The right word for shelter brings ten more recruits. Gameplay in Hebrew.</p>
+        <a hidden data-fallback>Open the clip</a>
+      </dialog>
     </main>
     <footer class="wrap foot">
       <a class="brand" dir="ltr" href="/"
@@ -173,5 +539,7 @@
         ><a href="/he/word-trail/privacy/">Privacy</a>
       </nav>
     </footer>
+    <script defer src="/assets/studio/showcase.js"></script>
+    <script defer src="/assets/studio/cast.js"></script>
   </body>
 </html>

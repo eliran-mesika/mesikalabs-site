@@ -3,9 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href="/assets/studio/clue.avif" as="image" fetchpriority="high" />
+
+    <link
+      rel="preload"
+      as="image"
+      media="(max-width:760px)"
+      href="/assets/studio/trail-yaara.avif"
+      fetchpriority="high"
+    />
     <link rel="stylesheet" href="/assets/studio/studio.css" />
-    <link rel="stylesheet" href="/assets/studio/trail.css" />
+    <link rel="stylesheet" href="/assets/studio/moment.css?v=2" />
+    <link rel="stylesheet" href="/assets/studio/cast.css" />
+    <link rel="stylesheet" href="/assets/studio/trail.css?v=2" />
     <link rel="preload" href="/assets/studio/rubik-he.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/studio/rubik-body.woff2" as="font" type="font/woff2" crossorigin />
     <title>בעקבות המילים (Word Trail) | MesikaLabs</title>
@@ -82,14 +91,63 @@
       </div>
     </header>
     <main id="content">
-      <section class="expedition">
-        <div class="trail wrap">
-          <div>
-            <h1>בעקבות <span>המילים</span></h1>
-            <p class="lead">
-              טלי מגינה על גוזל מפני הברד. מה היא בנתה לו? בוחרים את המילה המתאימה ומגייסים חברים לחוליה.
-            </p>
-            <div class="get">
+      <section class="showcase" id="gameplay" aria-label="בחירת דמות במשחק בעקבות המילים">
+        <div
+          class="feature expedition"
+          data-name="יערה הגששת"
+          data-hero="yaara"
+          data-clip="/assets/studio/trail/yaara.mp4"
+        >
+          <div class="wrap spread">
+            <div class="intro">
+              <p class="cast-name">יערה הגששת</p>
+              <h1 class="wordmark" lang="he" dir="rtl" aria-label="בעקבות המילים">
+                בעקבות <span>המילים</span>
+              </h1>
+              <p class="hook">מילה אחת. <span>עוד עשרה לצוות.</span></p>
+            </div>
+            <picture class="portrait"
+              ><source media="(min-width:761px)" srcset="/assets/studio/trail-yaara-lg.avif" />
+              <img
+                width="360"
+                height="422"
+                fetchpriority="high"
+                src="/assets/studio/trail-yaara.avif"
+                alt="יערה הגששת"
+            /></picture>
+            <ol class="frames" aria-label="שלושה רגעים מהמשחק">
+              <li>
+                <picture class="still"
+                  ><source media="(min-width:761px)" srcset="/assets/studio/trail-clue-lg.avif" />
+                  <img
+                    width="252"
+                    height="69"
+                    src="/assets/studio/trail-clue.avif"
+                    alt="גוזל זקוק להגנה מהברד" /></picture
+                ><span><b aria-hidden="true">01</b>הרמז</span>
+              </li>
+              <li>
+                <picture class="still"
+                  ><source media="(min-width:761px)" srcset="/assets/studio/trail/words-lg.avif" />
+                  <img
+                    width="252"
+                    height="104"
+                    src="/assets/studio/trail/words.avif"
+                    alt="ארבע מילים לבחירה" /></picture
+                ><span><b aria-hidden="true">02</b>בחירת מילה</span>
+              </li>
+              <li>
+                <picture class="still"
+                  ><source media="(min-width:761px)" srcset="/assets/studio/trail-team-lg.avif" />
+                  <img
+                    width="252"
+                    height="169"
+                    src="/assets/studio/trail-team.avif"
+                    alt="החוליה של יערה הגששת גדלה" /></picture
+                ><span><b aria-hidden="true">03</b>מ־5 ל־15</span>
+              </li>
+            </ol>
+            <div class="conversion">
               <p class="platform">משחק בעברית לאייפון ולאייפד</p>
               <div class="actions">
                 <a
@@ -117,45 +175,364 @@
                   ><bdi>App Store</bdi></a
                 >
               </div>
+              <a class="watch" data-demo href="/assets/studio/trail/yaara.mp4"
+                ><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M6 3v18l14-9Z" /></svg
+                >צפו במשחק · 10 שניות</a
+              >
             </div>
           </div>
-          <figure class="scene">
-            <img
-              class="scout"
-              width="330"
-              height="491"
-              src="/assets/studio/yaara.avif"
-              alt="יערה הגששת עם המצפן"
-            /><a class="phone" href="/assets/studio/clue.webp"
+        </div>
+        <template
+          ><div
+            class="feature expedition"
+            data-name="אורי הממפה"
+            data-hero="uri"
+            data-clip="/assets/studio/trail/uri.mp4"
+          >
+            <div class="wrap spread">
+              <div class="intro">
+                <p class="cast-name">אורי הממפה</p>
+                <h2 class="wordmark" lang="he" dir="rtl" aria-label="בעקבות המילים">
+                  בעקבות <span>המילים</span>
+                </h2>
+                <p class="hook">מילה אחת. <span>עוד עשרה לצוות.</span></p>
+              </div>
+              <picture class="portrait"
+                ><source media="(min-width:761px)" srcset="/assets/studio/trail/uri-lg.avif" />
+                <img
+                  width="360"
+                  height="422"
+                  loading="lazy"
+                  src="/assets/studio/trail/uri.avif"
+                  alt="אורי הממפה"
+              /></picture>
+              <ol class="frames" aria-label="שלושה רגעים מהמשחק">
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail-clue-lg.avif" />
+                    <img
+                      width="252"
+                      height="69"
+                      loading="lazy"
+                      src="/assets/studio/trail-clue.avif"
+                      alt="גוזל זקוק להגנה מהברד" /></picture
+                  ><span><b aria-hidden="true">01</b>הרמז</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/words-lg.avif" />
+                    <img
+                      width="252"
+                      height="104"
+                      loading="lazy"
+                      src="/assets/studio/trail/words.avif"
+                      alt="ארבע מילים לבחירה" /></picture
+                  ><span><b aria-hidden="true">02</b>בחירת מילה</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/uri-team-lg.avif" />
+                    <img
+                      width="252"
+                      height="169"
+                      loading="lazy"
+                      src="/assets/studio/trail/uri-team.avif"
+                      alt="החוליה של אורי הממפה גדלה" /></picture
+                  ><span><b aria-hidden="true">03</b>מ־5 ל־15</span>
+                </li>
+              </ol>
+            </div>
+          </div></template
+        ><template
+          ><div
+            class="feature expedition"
+            data-name="תמר שומרת המגילות"
+            data-hero="tamar"
+            data-clip="/assets/studio/trail/tamar.mp4"
+          >
+            <div class="wrap spread">
+              <div class="intro">
+                <p class="cast-name">תמר שומרת המגילות</p>
+                <h2 class="wordmark" lang="he" dir="rtl" aria-label="בעקבות המילים">
+                  בעקבות <span>המילים</span>
+                </h2>
+                <p class="hook">מילה אחת. <span>עוד עשרה לצוות.</span></p>
+              </div>
+              <picture class="portrait"
+                ><source media="(min-width:761px)" srcset="/assets/studio/trail/tamar-lg.avif" />
+                <img
+                  width="360"
+                  height="422"
+                  loading="lazy"
+                  src="/assets/studio/trail/tamar.avif"
+                  alt="תמר שומרת המגילות"
+              /></picture>
+              <ol class="frames" aria-label="שלושה רגעים מהמשחק">
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail-clue-lg.avif" />
+                    <img
+                      width="252"
+                      height="69"
+                      loading="lazy"
+                      src="/assets/studio/trail-clue.avif"
+                      alt="גוזל זקוק להגנה מהברד" /></picture
+                  ><span><b aria-hidden="true">01</b>הרמז</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/words-lg.avif" />
+                    <img
+                      width="252"
+                      height="104"
+                      loading="lazy"
+                      src="/assets/studio/trail/words.avif"
+                      alt="ארבע מילים לבחירה" /></picture
+                  ><span><b aria-hidden="true">02</b>בחירת מילה</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/tamar-team-lg.avif" />
+                    <img
+                      width="252"
+                      height="169"
+                      loading="lazy"
+                      src="/assets/studio/trail/tamar-team.avif"
+                      alt="החוליה של תמר שומרת המגילות גדלה" /></picture
+                  ><span><b aria-hidden="true">03</b>מ־5 ל־15</span>
+                </li>
+              </ol>
+            </div>
+          </div></template
+        ><template
+          ><div
+            class="feature expedition"
+            data-name="נועה שומרת השביל"
+            data-hero="noa"
+            data-clip="/assets/studio/trail/noa.mp4"
+          >
+            <div class="wrap spread">
+              <div class="intro">
+                <p class="cast-name">נועה שומרת השביל</p>
+                <h2 class="wordmark" lang="he" dir="rtl" aria-label="בעקבות המילים">
+                  בעקבות <span>המילים</span>
+                </h2>
+                <p class="hook">מילה אחת. <span>עוד עשרה לצוות.</span></p>
+              </div>
+              <picture class="portrait"
+                ><source media="(min-width:761px)" srcset="/assets/studio/trail/noa-lg.avif" />
+                <img
+                  width="360"
+                  height="422"
+                  loading="lazy"
+                  src="/assets/studio/trail/noa.avif"
+                  alt="נועה שומרת השביל"
+              /></picture>
+              <ol class="frames" aria-label="שלושה רגעים מהמשחק">
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail-clue-lg.avif" />
+                    <img
+                      width="252"
+                      height="69"
+                      loading="lazy"
+                      src="/assets/studio/trail-clue.avif"
+                      alt="גוזל זקוק להגנה מהברד" /></picture
+                  ><span><b aria-hidden="true">01</b>הרמז</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/words-lg.avif" />
+                    <img
+                      width="252"
+                      height="104"
+                      loading="lazy"
+                      src="/assets/studio/trail/words.avif"
+                      alt="ארבע מילים לבחירה" /></picture
+                  ><span><b aria-hidden="true">02</b>בחירת מילה</span>
+                </li>
+                <li>
+                  <picture class="still"
+                    ><source media="(min-width:761px)" srcset="/assets/studio/trail/noa-team-lg.avif" />
+                    <img
+                      width="252"
+                      height="169"
+                      loading="lazy"
+                      src="/assets/studio/trail/noa-team.avif"
+                      alt="החוליה של נועה שומרת השביל גדלה" /></picture
+                  ><span><b aria-hidden="true">03</b>מ־5 ל־15</span>
+                </li>
+              </ol>
+            </div>
+          </div></template
+        >
+        <div class="wrap selector" hidden>
+          <div class="switcher">
+            <button type="button" data-step="-1" aria-label="הדמות הקודמת">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg></button
+            ><span class="positions" aria-hidden="true"><i class="selected"></i><i></i><i></i><i></i></span
+            ><button type="button" data-step="1" aria-label="הדמות הבאה">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <span class="announcement" role="status" aria-atomic="true"></span>
+        </div>
+      </section>
+      <noscript
+        ><nav class="wrap clips" aria-label="צפו במשחק · 10 שניות">
+          צפו במשחק · 10 שניות <a href="/assets/studio/trail/yaara.mp4">יערה הגששת</a>
+          <a href="/assets/studio/trail/uri.mp4">אורי הממפה</a>
+          <a href="/assets/studio/trail/tamar.mp4">תמר שומרת המגילות</a>
+          <a href="/assets/studio/trail/noa.mp4">נועה שומרת השביל</a>
+        </nav></noscript
+      >
+      <div id="screens">
+        <section class="wrap band story">
+          <div>
+            <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
+            <h2>איזו מילה מתאימה?</h2>
+            <p>בשער מופיעות ארבע אפשרויות. תצפית, מלכודת, מחבוא או מחסה?</p>
+            <details>
+              <summary>לגילוי התשובה</summary>
+              <p>התשובה היא מחסה. היריעה מגינה על הגוזל מפני הברד. התשובה הנכונה מגדילה את הכוח מ־5 ל־15.</p>
+              <a href="/assets/studio/answer.webp"
+                ><img
+                  src="/assets/studio/answer.avif"
+                  width="442"
+                  height="393"
+                  loading="lazy"
+                  alt="המשחק מסמן את המילה מחסה ומעניק עשרה חיזוקים."
+              /></a>
+            </details>
+          </div>
+          <a class="phone" href="/assets/studio/clue.webp"
+            ><picture
+              ><source media="(max-width:760px)" srcset="/assets/studio/trail/yaara-gate.avif" />
+              <img
+                width="522"
+                height="1130"
+                loading="lazy"
+                src="/assets/studio/clue.avif"
+                alt="שער המילים של יערה הגששת. למסך המלא." /></picture
+          ></a>
+        </section>
+      </div>
+      <template id="sample-uri"
+        ><section class="wrap band story">
+          <div>
+            <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
+            <h2>איזו מילה מתאימה?</h2>
+            <p>בשער מופיעות ארבע אפשרויות. תצפית, מלכודת, מחבוא או מחסה?</p>
+            <details>
+              <summary>לגילוי התשובה</summary>
+              <p>התשובה היא מחסה. היריעה מגינה על הגוזל מפני הברד. התשובה הנכונה מגדילה את הכוח מ־5 ל־15.</p>
+              <a href="/assets/studio/trail/uri-answer.webp"
+                ><img
+                  src="/assets/studio/answer.avif"
+                  width="442"
+                  height="393"
+                  loading="lazy"
+                  alt="המשחק מסמן את המילה מחסה ומעניק עשרה חיזוקים."
+              /></a>
+            </details>
+          </div>
+          <a class="phone" href="/assets/studio/trail/uri-gate.webp"
+            ><picture
               ><img
                 width="522"
                 height="1130"
-                fetchpriority="high"
-                src="/assets/studio/clue.avif"
-                alt="שער מילים עם ארבע תשובות לבחירה. להגדלת מסך המשחק."
-            /></a>
-          </figure>
-        </div>
-      </section>
-      <section id="screens" class="wrap band story">
-        <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
-        <div>
-          <h2>איזו מילה מתאימה?</h2>
-          <p>בשער מופיעות ארבע אפשרויות. תצפית, מלכודת, מחבוא או מחסה?</p>
-          <details>
-            <summary>לגילוי התשובה</summary>
-            <p>התשובה היא מחסה. היריעה מגינה על הגוזל מפני הברד. התשובה הנכונה מגדילה את הכוח מ־5 ל־15.</p>
-            <a href="/assets/studio/answer.webp"
-              ><img
-                src="/assets/studio/answer.avif"
-                width="442"
-                height="393"
                 loading="lazy"
-                alt="המשחק מסמן את המילה מחסה ומעניק עשרה חיזוקים."
-            /></a>
-          </details>
-        </div>
-      </section>
+                src="/assets/studio/trail/uri-gate.avif"
+                alt="שער המילים של אורי הממפה. למסך המלא." /></picture
+          ></a></section></template
+      ><template id="sample-tamar"
+        ><section class="wrap band story">
+          <div>
+            <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
+            <h2>איזו מילה מתאימה?</h2>
+            <p>בשער מופיעות ארבע אפשרויות. תצפית, מלכודת, מחבוא או מחסה?</p>
+            <details>
+              <summary>לגילוי התשובה</summary>
+              <p>התשובה היא מחסה. היריעה מגינה על הגוזל מפני הברד. התשובה הנכונה מגדילה את הכוח מ־5 ל־15.</p>
+              <a href="/assets/studio/trail/tamar-answer.webp"
+                ><img
+                  src="/assets/studio/answer.avif"
+                  width="442"
+                  height="393"
+                  loading="lazy"
+                  alt="המשחק מסמן את המילה מחסה ומעניק עשרה חיזוקים."
+              /></a>
+            </details>
+          </div>
+          <a class="phone" href="/assets/studio/trail/tamar-gate.webp"
+            ><picture
+              ><img
+                width="522"
+                height="1130"
+                loading="lazy"
+                src="/assets/studio/trail/tamar-gate.avif"
+                alt="שער המילים של תמר שומרת המגילות. למסך המלא." /></picture
+          ></a></section></template
+      ><template id="sample-noa"
+        ><section class="wrap band story">
+          <div>
+            <blockquote lang="he" dir="rtl">טלי פרשה יריעה מעל הגוזל בזמן הברד. מה בנתה לו?</blockquote>
+            <h2>איזו מילה מתאימה?</h2>
+            <p>בשער מופיעות ארבע אפשרויות. תצפית, מלכודת, מחבוא או מחסה?</p>
+            <details>
+              <summary>לגילוי התשובה</summary>
+              <p>התשובה היא מחסה. היריעה מגינה על הגוזל מפני הברד. התשובה הנכונה מגדילה את הכוח מ־5 ל־15.</p>
+              <a href="/assets/studio/trail/noa-answer.webp"
+                ><img
+                  src="/assets/studio/answer.avif"
+                  width="442"
+                  height="393"
+                  loading="lazy"
+                  alt="המשחק מסמן את המילה מחסה ומעניק עשרה חיזוקים."
+              /></a>
+            </details>
+          </div>
+          <a class="phone" href="/assets/studio/trail/noa-gate.webp"
+            ><picture
+              ><img
+                width="522"
+                height="1130"
+                loading="lazy"
+                src="/assets/studio/trail/noa-gate.avif"
+                alt="שער המילים של נועה שומרת השביל. למסך המלא." /></picture
+          ></a></section
+      ></template>
+      <dialog id="player" aria-labelledby="clip-title">
+        <form method="dialog"><strong id="clip-title">בעקבות המילים</strong><button>סגירה</button></form>
+        <video controls playsinline preload="none" aria-describedby="clip-info"></video>
+        <p id="clip-info">בוחרים במילה מחסה ומצרפים עוד עשרה לחוליה.</p>
+        <a hidden data-fallback>פתיחת הסרטון</a>
+      </dialog>
     </main>
     <footer class="wrap foot">
       <a class="brand" dir="ltr" href="/he/"
@@ -170,5 +547,7 @@
         ><a href="/he/word-trail/support/">תמיכה</a><a href="/he/word-trail/privacy/">פרטיות</a>
       </nav>
     </footer>
+    <script defer src="/assets/studio/showcase.js"></script>
+    <script defer src="/assets/studio/cast.js"></script>
   </body>
 </html>
