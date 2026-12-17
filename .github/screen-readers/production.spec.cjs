@@ -1,69 +1,92 @@
 const { screenReaderTest: test } = require('@guidepup/playwright');
+const { voiceOverKeyCodeCommands, NVDAKeyCodeCommands, macOSActivateId } = require('@guidepup/guidepup');
 const { expect } = require('@playwright/test');
 const { appendFileSync } = require('node:fs');
+const path = require('node:path');
 
+const mac = process.platform === 'darwin';
 const hosts = ['', 'brainmarshal.', 'smartpiece.', 'auratv.', 'pureshot.', 'climbos.', 'storagecleaner.'];
 const entries = hosts.map(host => host + 'mesikalabs.com/').concat('mesikalabs.com/word-trail/');
 const hebrew = process.env.GROUP === 'he';
-const urls = entries.map(path => 'https://' + path.replace('/', hebrew ? '/he/' : '/'));
+const urls = entries.map(entry => 'https://' + entry.replace('/', hebrew ? '/he/' : '/'));
 if (!hebrew) urls.push('https://auratv.mesikalabs.com/ko/privacy/');
 
-for (const url of urls) {
-  test(url, async ({ screenReader: reader, page, browser }) => {
+test('Keyboard and spoken feedback on public sites', async ({ screenReader: reader, page, browser }) => {
+  test.setTimeout(480000);
+  if (mac) await macOSActivateId('com.google.chrome.for.testing');
+  if (process.env.CANDIDATE === 'true') {
+    await page.route('**/assets/preferences.js*', route =>
+      route.fulfill({ path: path.resolve('../../assets/preferences.js') }));
+    await page.route('**/assets/accessibility.css*', route =>
+      route.fulfill({ path: path.resolve('../../assets/accessibility.css') }));
+  }
+  const failures = [];
+  for (const url of urls) {
     const row = { url, reader: reader.name, version: reader.version, chromium: browser.version(), steps: [] };
-    async function key(action) {
-      await reader.clearSpokenPhraseLog();
-      if (action === 'heading') await reader.nextHeading();
-      else await reader.press(action);
-      const speech = [...await reader.spokenPhraseLog()];
-      const focus = await page.evaluate(() => {
-        const el = document.activeElement;
-        return el.id || el.name || el.tagName;
-      });
-      row.steps.push({ action, speech, focus });
-      console.log(action, focus, JSON.stringify(speech));
-      return speech.join(' ');
+    // Ask the reader for keyboard focus explicitly. The first utterance after
+    // opening or closing a modal can belong to the previous virtual buffer.
+    async function report(action, locator) {
+      await expect(locator).toBeFocused({ timeout: 2500 });
+      await page.waitForTimeout(350);
+      await reader.perform(mac ? voiceOverKeyCodeCommands.describeItemWithKeyboardFocus :
+        NVDAKeyCodeCommands.reportCurrentFocus);
+      const speech = await reader.lastSpokenPhrase();
+      row.steps.push({ action, speech });
+      console.log(action, speech);
+      return speech;
     }
-
     try {
+      console.log(url);
       const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
       expect(response.ok()).toBeTruthy();
+      await page.bringToFront();
       const trigger = page.locator('#access-open');
       await expect(trigger).toBeVisible();
       row.title = await page.title();
-      await reader.navigateToWebContent();
-      await key('heading');
-
-      // Start one tab stop before the button, regardless of header length.
-      await page.locator('header nav a:visible').last().focus();
-      await page.waitForTimeout(350);
-      const launch = await key('Tab');
-      await expect(trigger).toBeFocused();
-      await key('Enter');
+      for (let n = 0; n < 14 && !(await trigger.evaluate(e => e === document.activeElement)); n++) {
+        await page.keyboard.press('Tab');
+      }
+      const launch = await report('launcher', trigger);
+      await reader.press('Enter', { capture: !mac || 'initial' });
+      row.opening = await reader.lastSpokenPhrase();
       const panel = page.locator('#access-panel');
       await expect(panel).toBeVisible();
-      const size = await key('Tab');
-      await expect(panel.locator('select')).toBeFocused();
-      const contrast = await key('Tab');
+      await report('close', panel.locator('button[autofocus]'));
+      await page.keyboard.press('Tab');
+      const size = await report('size', panel.locator('select'));
       const box = panel.locator('[name=contrast]');
-      await expect(box).toBeFocused();
-      await key('Space');
+      await page.keyboard.press('Tab');
+      const contrast = await report('contrast', box);
+      await page.keyboard.press('Space');
       await expect(box).toBeChecked();
-      await key('Space');
+      const checked = await report('enabled', box);
+      await page.keyboard.press('Space');
       await expect(box).not.toBeChecked();
-      await key('Tab');
-      await key('Tab');
-      await key('Tab');
-      await key('Tab');
-      await expect(panel.locator('a')).toBeFocused();
-      await key('Escape');
-      await expect(trigger).toBeFocused();
-      expect(launch).toContain((await trigger.innerText()).trim());
+      for (const name of ['links', 'motion']) {
+        await page.keyboard.press('Tab');
+        await report(name, panel.locator('[name=' + name + ']'));
+      }
+      await page.keyboard.press('Tab');
+      await report('reset', panel.locator('button[type=button]'));
+      await page.keyboard.press('Tab');
+      await report('statement', panel.locator('a'));
+      await reader.press('Escape', { capture: !mac || 'initial' });
+      row.closing = await reader.lastSpokenPhrase();
+      const returned = await report('returned', trigger);
+      const label = (await trigger.innerText()).trim();
+      expect(launch).toContain(label);
+      expect(returned).toContain(label);
       expect(size).toContain(await panel.locator('label').first().evaluate(e => e.firstChild.textContent.trim()));
       expect(contrast).toContain((await box.locator('..').textContent()).trim());
+      expect(checked).not.toBe(contrast);
       row.passed = true;
+    } catch (error) {
+      row.error = error.message;
+      failures.push(url);
+      console.error(url, row.error);
     } finally {
       appendFileSync('announcements.jsonl', JSON.stringify(row) + '\n');
     }
-  });
-}
+  }
+  expect(failures).toEqual([]);
+});
