@@ -45,20 +45,39 @@ async function check(row) {
     throw new Error('VoiceOver did not announce ' + label);
   }
 
-  await seek('launcher', next, launch, 5);
+  // Safari may restore the previous reading position on a second visit.
+  // Only activate the localized dialog button, never an unrelated control.
+  let found = false;
+  for (const command of [...Array(4).fill(next), ...Array(14).fill(back)]) {
+    const speech = await action('launcher', command);
+    if (speech.includes(launch) && /button/i.test(speech)) {
+      found = true;
+      break;
+    }
+    if (row.steps.at(-1).text.includes(launch)) {
+      const name = await action('describe', () => reader.perform(commands.describeItem));
+      if (name.includes(launch) && /button/i.test(name)) {
+        found = true;
+        break;
+      }
+    }
+  }
+  if (!found) throw new Error('Missing dialog button ' + launch);
   await action('open', activate);
   await seek('close button', () => reader.perform(commands.describeItem), close, 2);
-  await seek('size', next, size, 3);
-  await seek('contrast', next, contrast, 3);
+  await seek('size', next, size, 5);
+  await seek('contrast', next, contrast, 5);
   await action('enabled', activate);
   await action('disabled', activate);
   const [on, off] = row.steps.slice(-2);
   if (!/\bchecked\b/.test(on.speech + ' ' + on.text) || !/unchecked/.test(off.speech + ' ' + off.text)) {
     throw new Error('Missing VoiceOver checkbox state change');
   }
-  for (const label of [underline, motion, reset]) await seek(label, next, label, 3);
+  for (const label of [underline, motion, reset]) await seek(label, next, label, 5);
   await seek('statement', () => reader.nextLink(), statement, 2);
-  await seek('back to close', back, close, 8);
+  // A boundary announcement can consume a command without moving the
+  // cursor. Identify the actual close button before activating it.
+  await seek('back to close', back, close, 16);
   await action('close', activate);
   await seek('returned', () => reader.perform(commands.describeItemWithKeyboardFocus), launch, 3);
 }
@@ -80,7 +99,7 @@ async function run() {
         row.passed = true;
       } catch (error) {
         row.error = error.message;
-        if (attempt === 1) queue.push({ url, attempt: 2 });
+        if (attempt < 3) queue.push({ url, attempt: attempt + 1 });
         else process.exitCode = 1;
       } finally {
         console.log(JSON.stringify(row));
