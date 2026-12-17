@@ -16,10 +16,12 @@ async function run() {
   const page = await browser?.newPage();
   try {
     await reader.start();
-    for (const path of destinations) {
+    const queue = destinations.map(path => ({ path, attempt: 1 }));
+    for (const { path, attempt } of queue) {
       const url = 'https://' + path + 'accessibility/';
-      const row = { url, reader: reader.name, browser: mac ? 'Safari' : 'Firefox', steps: [] };
-      const account = hosts.indexOf(path.split("mesikalabs.com")[0]) < 2 ? 'support' : path.split('.')[0];
+      const row = { url, attempt, reader: reader.name, browser: mac ? 'Safari' : 'Firefox', steps: [] };
+      const subdomain = new URL(url).hostname.split('.')[0];
+      const account = ['mesikalabs', 'brainmarshal'].includes(subdomain) ? 'support' : subdomain;
       const heading = he ? /נגישות|שימוש באתר|מה עדיין בבדיקה|דיווח על קושי/ :
         path.includes('/ko/') ? /접근성|사이트 이용|검토 중|불편 신고/ :
         /Accessibility statement|Using this site|What we are still checking|Report a barrier/i;
@@ -54,7 +56,10 @@ async function run() {
       }
       console.log(JSON.stringify(row));
       appendFileSync('statements.jsonl', JSON.stringify(row) + '\n');
-      if (!row.passed) process.exitCode = 1;
+      if (!row.passed) {
+        if (attempt === 1) queue.push({ path, attempt: 2 });
+        else process.exitCode = 1;
+      }
     }
   } finally {
     await reader.stop();

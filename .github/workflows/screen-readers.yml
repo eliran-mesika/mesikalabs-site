@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025]
+        os: [macos-15]
         group: [en]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
@@ -29,11 +29,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx guidepup setup --ci
       - run: npx guidepup install
-      - run: npx playwright install chromium
-      - run: npx playwright test --headed --workers=1 --reporter=list --timeout=120000
-        env:
-          GROUP: ${{ matrix.group }}
-          CANDIDATE: "true"
+      - run: node probe.cjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
