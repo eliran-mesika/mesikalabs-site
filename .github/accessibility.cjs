@@ -21,6 +21,11 @@ async function scan(page, state) {
 }
 
 async function interact(page) {
+  const stores = page.locator('.entry a[data-store]');
+  if (await stores.count()) {
+    const labels = await stores.evaluateAll(links => links.map(a => a.getAttribute('aria-label')));
+    assert(labels.every(Boolean) && new Set(labels).size === labels.length, 'Store links need distinct product names');
+  }
   const next = page.locator('[data-step="1"]').first();
   if (await next.isVisible()) {
     const count = await page.locator('.showcase template').count() + 1;
