@@ -5,8 +5,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  try{
   await reader.start();
-  for(const path of ['', 'he/', 'word-trail/','he/word-trail/']){
-   const url='https://mesikalabs.com/'+path;
+  for(const path of ['', 'he/']){
+   const url='https://auratv.mesikalabs.com/'+path;
    execFileSync('open',['-a','Safari',url]);
    await wait(4800);
    async function action(a,fn){
@@ -24,8 +24,20 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    }
    await action('act',()=>reader.act());
    await action('describe',()=>reader.perform(k.describeItem));
-   for (let a of ['Tab','Tab','Space','Space','Tab','Tab','Tab','Tab','Escape']) {
-     await action(a,()=>reader.press(a));
+   for (let i=0;i<5;i++) {
+     const spoken=await action('next',()=>reader.perform(k.findNextControl));
+     if (/High contrast|ניגודיות/.test(spoken)) {
+       await action('on',()=>reader.act());
+       await action('off',()=>reader.act());
+     }
+   }
+   await action('link',()=>reader.nextLink());
+   for (let i=0;i<8;i++) {
+     const spoken=await action('prev',()=>reader.perform(k.findPreviousControl));
+     if (/Close|סגירה/.test(spoken)) {
+       await action('close',()=>reader.act());
+       break;
+     }
    }
    await action('return',()=>reader.perform(k.describeItemWithKeyboardFocus));
    await reader.press('Command+w',{capture:false});

@@ -1,9 +1,8 @@
 const { screenReaderTest: test } = require('@guidepup/playwright');
-const { voiceOverKeyCodeCommands, NVDAKeyCodeCommands, macOSActivateId } = require('@guidepup/guidepup');
+const { NVDAKeyCodeCommands } = require('@guidepup/guidepup');
 const { expect } = require('@playwright/test');
 const { appendFileSync, existsSync, readFileSync } = require('node:fs');
 
-const mac = process.platform === 'darwin';
 const hosts = ['', 'brainmarshal.', 'smartpiece.', 'auratv.', 'pureshot.', 'climbos.', 'storagecleaner.'];
 const entries = hosts.map(host => host + 'mesikalabs.com/').concat('mesikalabs.com/word-trail/');
 const hebrew = process.env.GROUP === 'he';
@@ -12,7 +11,6 @@ if (!hebrew) urls.push('https://auratv.mesikalabs.com/ko/privacy/');
 
 test('Keyboard and spoken feedback on public sites', async ({ screenReader: reader, page, browser }, testInfo) => {
   test.setTimeout(480000);
-  if (mac) await macOSActivateId('com.google.chrome.for.testing');
   const results = 'announcements.jsonl';
   // A reader can time out during startup on a hosted desktop. Keep every
   // attempt and only revisit pages for which the first run has no pass.
@@ -26,21 +24,14 @@ test('Keyboard and spoken feedback on public sites', async ({ screenReader: read
   const failures = [];
   for (const url of urls) {
     if (passed.has(url)) continue;
-    const row = { url, attempt: testInfo.retry + 1, reader: reader.name, version: reader.version, chromium: browser.version(), steps: [] };
+    const row = { url, attempt: testInfo.retry + 1, reader: reader.name, browser: 'Chromium', version: reader.version, chromium: browser.version(), steps: [] };
     // Ask the reader for keyboard focus explicitly. The first utterance after
     // opening or closing a modal can belong to the previous virtual buffer.
     async function report(action, locator) {
       await expect(locator).toBeFocused({ timeout: 2500 });
       await page.waitForTimeout(350);
-      const command = mac ? voiceOverKeyCodeCommands.describeItemWithKeyboardFocus :
-        NVDAKeyCodeCommands.reportCurrentFocus;
-      let speech;
-      for (let attempt = 0; attempt < 3; attempt++) {
-        await reader.perform(command);
-        speech = await reader.lastSpokenPhrase();
-        if (!mac || /keyboard focus/i.test(speech)) break;
-        await page.waitForTimeout(400);
-      }
+      await reader.perform(NVDAKeyCodeCommands.reportCurrentFocus);
+      const speech = await reader.lastSpokenPhrase();
       row.steps.push({ action, speech });
       console.log(action, speech);
       return speech;
@@ -57,11 +48,8 @@ test('Keyboard and spoken feedback on public sites', async ({ screenReader: read
         await page.keyboard.press('Tab');
       }
       const launch = await report('launcher', trigger);
-      if (mac) await page.keyboard.press('Enter');
-      else {
-        await reader.press('Enter');
-        row.opening = await reader.lastSpokenPhrase();
-      }
+      await reader.press('Enter');
+      row.opening = await reader.lastSpokenPhrase();
       const panel = page.locator('#access-panel');
       await expect(panel).toBeVisible();
       await report('close', panel.locator('button[autofocus]'));
@@ -83,11 +71,8 @@ test('Keyboard and spoken feedback on public sites', async ({ screenReader: read
       await report('reset', panel.locator('button[type=button]'));
       await page.keyboard.press('Tab');
       await report('statement', panel.locator('a'));
-      if (mac) await page.keyboard.press('Escape');
-      else {
-        await reader.press('Escape');
-        row.closing = await reader.lastSpokenPhrase();
-      }
+      await reader.press('Escape');
+      row.closing = await reader.lastSpokenPhrase();
       const returned = await report('returned', trigger);
       const label = (await trigger.innerText()).trim();
       expect(launch).toContain(label);
