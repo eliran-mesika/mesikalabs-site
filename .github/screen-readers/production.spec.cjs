@@ -3,22 +3,24 @@ const {appendFileSync}=require('node:fs');
 const {NVDAKeyCodeCommands}=require('@guidepup/guidepup');
 test('Compare native focus restoration on the public menu',async({screenReader:reader,page})=>{
  test.setTimeout(420000);
- for(const mode of ['baseline','native-key','sibling','no-refocus','nonmodal','popover','inert','focus-first','close-click','without-skip-original-position','move-next','baseline']){
+ for(const mode of ['baseline','explicit-modal','delay','delay300','prevent','hidden','native-trigger','manual-focus','return-before','nonmodal','baseline']){
   await page.goto('https://mesikalabs.com/');
   await page.locator('#access-open').waitFor();
   await page.evaluate(mode=>{
    const b=document.querySelector('#access-open'),d=document.querySelector('#access-panel');
-   if(mode==='sibling')b.after(d);
-   if(mode==='no-refocus')b.focus=()=>{};
-   if(mode==='nonmodal'||mode==='inert'){
-    d.setAttribute('aria-modal','true');
-    b.onclick=()=>{d.show(); if(mode==='inert')for(const x of document.body.children)if(x!==d)x.inert=true;};
-    d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(mode==='inert')for(const x of document.body.children)x.inert=false;d.close();b.focus()}});
+   if(mode==='explicit-modal') d.setAttribute('aria-modal','true');
+   if(mode.startsWith('delay')||mode==='prevent')d.addEventListener('cancel',e=>{
+     e.preventDefault();if(mode==='prevent')d.close();else setTimeout(()=>d.close(),mode==='delay'?50:300);
+   });
+   if(mode==='native-trigger')b.onclick=()=>{b.focus();setTimeout(()=>d.showModal(),150)};
+   if(mode==='manual-focus')b.onclick=()=>{d.showModal();d.querySelector('button').focus()};
+   if(mode==='return-before')d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();d.close();b.focus()}});
+   if(mode==='nonmodal'||mode==='hidden'){
+     d.setAttribute('aria-modal','true');
+     const siblings=[...document.body.children].filter(x=>x!==d);
+     b.onclick=()=>{d.show();if(mode==='hidden')siblings.forEach(x=>x.setAttribute('aria-hidden','true'))};
+     d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(mode==='hidden')siblings.forEach(x=>x.removeAttribute('aria-hidden'));d.close();b.focus()}});
    }
-   if(mode==='popover'){d.setAttribute('popover','auto');b.onclick=()=>{d.showPopover();d.setAttribute('open','');d.querySelector('button').focus()};}
-   if(mode==='focus-first')d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();d.querySelector('button').focus();d.close()}});
-   if(mode==='without-skip-original-position')document.querySelector('.access-skip').after(d);
-   if(mode==='move-next')document.querySelector('header').after(d);
   },mode);
   const trigger=page.locator('#access-open');
   for(let i=0;i<14&&!await trigger.evaluate(e=>e===document.activeElement);i++)await page.keyboard.press('Tab');
