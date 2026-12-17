@@ -71,8 +71,13 @@ test('Keyboard and spoken feedback on public sites', async ({ screenReader: read
       await report('reset', panel.locator('button[type=button]'));
       await page.keyboard.press('Tab');
       await report('statement', panel.locator('a'));
+      await reader.clearSpokenPhraseLog();
       await reader.press('Escape');
-      row.closing = await reader.lastSpokenPhrase();
+      await page.waitForTimeout(650);
+      row.closing = await reader.spokenPhraseLog();
+      const skipLabel = await page.locator('a[href="#content"]').first().textContent();
+      const closingSpeech = row.closing.join(' ');
+      expect(closingSpeech).not.toContain(skipLabel.trim());
       const returned = await report('returned', trigger);
       const label = (await trigger.innerText()).trim();
       expect(launch).toContain(label);
