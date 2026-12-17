@@ -19,10 +19,14 @@ async function run() {
     for (const path of destinations) {
       const url = 'https://' + path + 'accessibility/';
       const row = { url, reader: reader.name, browser: mac ? 'Safari' : 'Firefox', steps: [] };
+      const account = hosts.indexOf(path.split("mesikalabs.com")[0]) < 2 ? 'support' : path.split('.')[0];
+      const heading = he ? /נגישות|שימוש באתר|מה עדיין בבדיקה|דיווח על קושי/ :
+        path.includes('/ko/') ? /접근성|사이트 이용|검토 중|불편 신고/ :
+        /Accessibility statement|Using this site|What we are still checking|Report a barrier/i;
       try {
         if (mac) {
           execFileSync('open', ['-a', 'Safari', url]);
-          await wait(3500);
+          await wait(5500);
         } else {
           await page.goto(url);
           await page.bringToFront();
@@ -32,12 +36,19 @@ async function run() {
         }
         await reader.clearSpokenPhraseLog();
         for (let i = 0; i < 4; i++) {
+          if (mac) await wait(350);
           await reader.nextHeading();
           row.steps.push(await reader.lastSpokenPhrase());
         }
+        if (mac) await wait(350);
         await reader.nextLink();
         row.contact = await reader.lastSpokenPhrase();
-        row.passed = /mesikalabs/i.test(row.contact) && row.steps.some(x => /accessibility|נגישות|접근성/i.test(x));
+        row.passed = row.contact.toLowerCase().includes(account) && /mesikalabs/i.test(row.contact) &&
+          row.steps.some(text => heading.test(text));
+        if (mac) {
+          await reader.press('Command+w', { capture: false });
+          await wait(650);
+        }
       } catch (error) {
         row.error = error.message;
       }

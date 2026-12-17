@@ -28,9 +28,15 @@ test('Keyboard and spoken feedback on public sites', async ({ screenReader: read
     async function report(action, locator) {
       await expect(locator).toBeFocused({ timeout: 2500 });
       await page.waitForTimeout(350);
-      await reader.perform(mac ? voiceOverKeyCodeCommands.describeItemWithKeyboardFocus :
-        NVDAKeyCodeCommands.reportCurrentFocus);
-      const speech = await reader.lastSpokenPhrase();
+      const command = mac ? voiceOverKeyCodeCommands.describeItemWithKeyboardFocus :
+        NVDAKeyCodeCommands.reportCurrentFocus;
+      let speech;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await reader.perform(command);
+        speech = await reader.lastSpokenPhrase();
+        if (!mac || /keyboard focus/i.test(speech)) break;
+        await page.waitForTimeout(400);
+      }
       row.steps.push({ action, speech });
       console.log(action, speech);
       return speech;
@@ -47,8 +53,11 @@ test('Keyboard and spoken feedback on public sites', async ({ screenReader: read
         await page.keyboard.press('Tab');
       }
       const launch = await report('launcher', trigger);
-      await reader.press('Enter', { capture: !mac || 'initial' });
-      row.opening = await reader.lastSpokenPhrase();
+      if (mac) await page.keyboard.press('Enter');
+      else {
+        await reader.press('Enter');
+        row.opening = await reader.lastSpokenPhrase();
+      }
       const panel = page.locator('#access-panel');
       await expect(panel).toBeVisible();
       await report('close', panel.locator('button[autofocus]'));
@@ -70,8 +79,11 @@ test('Keyboard and spoken feedback on public sites', async ({ screenReader: read
       await report('reset', panel.locator('button[type=button]'));
       await page.keyboard.press('Tab');
       await report('statement', panel.locator('a'));
-      await reader.press('Escape', { capture: !mac || 'initial' });
-      row.closing = await reader.lastSpokenPhrase();
+      if (mac) await page.keyboard.press('Escape');
+      else {
+        await reader.press('Escape');
+        row.closing = await reader.lastSpokenPhrase();
+      }
       const returned = await report('returned', trigger);
       const label = (await trigger.innerText()).trim();
       expect(launch).toContain(label);

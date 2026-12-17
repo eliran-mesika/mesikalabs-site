@@ -34,9 +34,17 @@ jobs:
         env:
           GROUP: ${{ matrix.group }}
           CANDIDATE: "true"
+      - if: runner.os == 'Windows'
+        run: npx playwright install firefox
+      - if: always()
+        run: node statement.cjs
+        env:
+          GROUP: ${{ matrix.group }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: reader-${{ matrix.os }}-${{ matrix.group }}
-          path: .github/screen-readers/announcements.jsonl
+          path: |
+            .github/screen-readers/announcements.jsonl
+            .github/screen-readers/statements.jsonl
           retention-days: 30
