@@ -53,6 +53,7 @@
         "installUrl": "https://apps.apple.com/il/app/id6838693878"
       }
     </script>
+    <link rel="stylesheet" href="/assets/accessibility.css">
   </head>
   <body data-game="word">
     <a class="skip" href="#content">Skip to content</a>
@@ -89,7 +90,8 @@
         </nav>
       </div>
     </header>
-    <main id="content">
+    <main id="content" tabindex="-1">
+      <h1 class="site-title">Word Trail</h1>
       <section class="showcase" id="gameplay" aria-label="Choose your hero in Word Trail">
         <div
           class="feature expedition"
@@ -100,7 +102,7 @@
           <div class="wrap spread">
             <div class="intro">
               <p class="cast-name">Yaara</p>
-              <h1 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h1>
+              <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h2>
               <p class="hook">One Hebrew word. <span>Ten new recruits.</span></p>
             </div>
             <picture class="portrait"
@@ -522,7 +524,7 @@
       <dialog id="player" aria-labelledby="clip-title">
         <form method="dialog"><strong id="clip-title">Word Trail</strong><button>Close</button></form>
         <video controls playsinline preload="none" aria-describedby="clip-info"></video>
-        <p id="clip-info">The right word for shelter brings ten more recruits. Gameplay in Hebrew.</p>
+        <p id="clip-info">In this silent Hebrew clip, the player chooses <bdi lang="he">מחסה</bdi> (shelter) to protect a chick from hail. The squad grows from 5 to 15.</p>
         <a hidden data-fallback>Open the clip</a>
       </dialog>
     </main>
@@ -537,7 +539,7 @@
       <nav aria-label="More links">
         <a href="/#games">Games</a><a href="/#apps">Apps</a><a href="/he/word-trail/support/">Support</a
         ><a href="/he/word-trail/privacy/">Privacy</a>
-        <a href="/he/word-trail/terms/" hreflang="he">Terms (Hebrew)</a>
+        <a href="/he/word-trail/terms/" hreflang="he">Terms (Hebrew)</a> <a class="access-link" href="/accessibility/">Accessibility statement</a>
       </nav>
     </footer>
     <script defer src="/assets/studio/showcase.js"></script>

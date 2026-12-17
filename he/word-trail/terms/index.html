@@ -19,8 +19,10 @@
     .terms-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .terms-page footer { margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 1px solid currentColor; }
   </style>
+  <link rel="stylesheet" href="/assets/accessibility.css">
 </head>
 <body>
+  <a class="access-skip" href="#content">דילוג לתוכן</a>
   <div class="terms-page">
     <header>
       <nav aria-label="ניווט">
@@ -29,7 +31,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="content" tabindex="-1">
       <h1>תנאי השימוש של בעקבות המילים</h1>
       <p>עודכן ב־<time datetime="2026-12-14">14 בדצמבר 2026</time></p>
       <p>תנאים אלה חלים על השימוש במשחק בעקבות המילים ובאתר המשחק. המשחק מוצע על ידי אלירן מסיקה (MesikaLabs).</p>
@@ -52,7 +54,7 @@
 
     <footer>
       <a href="../privacy/">מדיניות פרטיות</a>
-      <a href="../support/">תמיכה</a>
+      <a href="../support/">תמיכה</a> <a class="access-link" href="/he/accessibility/">הצהרת נגישות</a>
     </footer>
   </div>
 </body>

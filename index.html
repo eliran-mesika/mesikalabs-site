@@ -110,6 +110,7 @@
         ]
       }
     </script>
+    <link rel="stylesheet" href="/assets/accessibility.css">
   </head>
   <body data-game="hub">
     <a class="skip" href="#content">Skip to content</a>
@@ -147,14 +148,15 @@
         </nav>
       </div>
     </header>
-    <main id="content">
+    <main id="content" tabindex="-1">
+      <h1 class="site-title">MesikaLabs</h1>
       <section class="showcase" id="gameplay" aria-label="Featured games">
         <div class="feature" data-name="BrainMarshal">
           <div class="wrap spread">
             <div class="intro">
-              <h1 id="hero-title" dir="ltr" lang="en" aria-label="BrainMarshal" class="wordmark">
+              <h2 id="hero-title" dir="ltr" lang="en" aria-label="BrainMarshal" class="wordmark">
                 Brain<span>Marshal</span>
-              </h1>
+              </h2>
               <p class="hook">One answer. <span>Ten more archers.</span></p>
             </div>
             <picture class="portrait"
@@ -709,7 +711,7 @@
       >
       <nav aria-label="More links">
         <a href="#latest">Journal</a><a href="#support">Support</a><a href="/#games">Games</a
-        ><a href="/#apps">Apps</a><a href="mailto:support@mesikalabs.com">support@mesikalabs.com</a>
+        ><a href="/#apps">Apps</a><a href="mailto:support@mesikalabs.com">support@mesikalabs.com</a> <a class="access-link" href="/accessibility/">Accessibility statement</a>
       </nav>
     </footer>
     <script defer src="/assets/site.js?v=20261212"></script>

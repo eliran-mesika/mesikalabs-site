@@ -113,6 +113,7 @@
         ]
       }
     </script>
+    <link rel="stylesheet" href="/assets/accessibility.css">
   </head>
   <body data-game="hub">
     <a class="skip" href="#content">דילוג לתוכן</a>
@@ -150,14 +151,15 @@
         </nav>
       </div>
     </header>
-    <main id="content">
+    <main id="content" tabindex="-1">
+      <h1 class="site-title">MesikaLabs</h1>
       <section class="showcase" id="gameplay" aria-label="משחקים נבחרים">
         <div class="feature" data-name="BrainMarshal">
           <div class="wrap spread">
             <div class="intro">
-              <h1 id="hero-title" dir="ltr" lang="en" aria-label="BrainMarshal" class="wordmark">
+              <h2 id="hero-title" dir="ltr" lang="en" aria-label="BrainMarshal" class="wordmark">
                 Brain<span>Marshal</span>
-              </h1>
+              </h2>
               <p class="hook">תשובה נכונה. <span>עוד עשרה קשתים.</span></p>
             </div>
             <picture class="portrait"
@@ -714,7 +716,7 @@
       >
       <nav aria-label="קישורים נוספים">
         <a href="#latest">בלוג</a><a href="#support">תמיכה</a><a href="/he/#games">משחקים</a
-        ><a href="/he/#apps">אפליקציות</a><a href="mailto:support@mesikalabs.com">support@mesikalabs.com</a>
+        ><a href="/he/#apps">אפליקציות</a><a href="mailto:support@mesikalabs.com">support@mesikalabs.com</a> <a class="access-link" href="/he/accessibility/">הצהרת נגישות</a>
       </nav>
     </footer>
     <script defer src="/assets/site.js?v=20261212"></script>

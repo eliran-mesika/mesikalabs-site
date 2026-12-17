@@ -54,6 +54,7 @@
         "installUrl": "https://apps.apple.com/il/app/id6838693878"
       }
     </script>
+    <link rel="stylesheet" href="/assets/accessibility.css">
   </head>
   <body data-game="word">
     <a class="skip" href="#content">דילוג לתוכן</a>
@@ -90,7 +91,8 @@
         </nav>
       </div>
     </header>
-    <main id="content">
+    <main id="content" tabindex="-1">
+      <h1 class="site-title">בעקבות המילים</h1>
       <section class="showcase" id="gameplay" aria-label="בחירת דמות במשחק בעקבות המילים">
         <div
           class="feature expedition"
@@ -101,9 +103,9 @@
           <div class="wrap spread">
             <div class="intro">
               <p class="cast-name">יערה הגששת</p>
-              <h1 class="wordmark" lang="he" dir="rtl" aria-label="בעקבות המילים">
+              <h2 class="wordmark" lang="he" dir="rtl" aria-label="בעקבות המילים">
                 בעקבות <span>המילים</span>
-              </h1>
+              </h2>
               <p class="hook">מילה אחת. <span>עוד עשרה לצוות.</span></p>
             </div>
             <picture class="portrait"
@@ -530,7 +532,7 @@
       <dialog id="player" aria-labelledby="clip-title">
         <form method="dialog"><strong id="clip-title">בעקבות המילים</strong><button>סגירה</button></form>
         <video controls playsinline preload="none" aria-describedby="clip-info"></video>
-        <p id="clip-info">בוחרים במילה מחסה ומצרפים עוד עשרה לחוליה.</p>
+        <p id="clip-info">בסרטון ללא קול בוחרים במילה מחסה כדי להגן על גוזל מהברד. החוליה גדלה מ־5 ל־15.</p>
         <a hidden data-fallback>פתיחת הסרטון</a>
       </dialog>
     </main>
@@ -545,7 +547,7 @@
       <nav aria-label="קישורים נוספים">
         <a href="/he/#games">משחקים</a><a href="/he/#apps">אפליקציות</a
         ><a href="/he/word-trail/support/">תמיכה</a><a href="/he/word-trail/privacy/">פרטיות</a>
-        <a href="/he/word-trail/terms/">תנאי שימוש</a>
+        <a href="/he/word-trail/terms/">תנאי שימוש</a> <a class="access-link" href="/he/accessibility/">הצהרת נגישות</a>
       </nav>
     </footer>
     <script defer src="/assets/studio/showcase.js"></script>
