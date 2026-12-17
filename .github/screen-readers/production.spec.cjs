@@ -11,7 +11,6 @@ if (!hebrew) urls.push('https://auratv.mesikalabs.com/ko/privacy/');
 
 test('Keyboard and spoken feedback on public sites', async ({ screenReader: reader, page, browser }, testInfo) => {
   test.setTimeout(480000);
-  await page.route('**/assets/preferences.js*', route => route.fulfill({path:'../../assets/preferences.js'}));
   const results = 'announcements.jsonl';
   // A reader can time out during startup on a hosted desktop. Keep every
   // attempt and only revisit pages for which the first run has no pass.

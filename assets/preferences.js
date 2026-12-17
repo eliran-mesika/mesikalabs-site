@@ -80,8 +80,8 @@
   // on dismissal. Keep that buffer stable and isolate input while open.
   const first = form.querySelector("button[autofocus]");
   const last = form.querySelector("a");
-  panel.addEventListener("keydown", event => {
-    if (event.defaultPrevented || event.isComposing) return;
+  document.addEventListener("keydown", event => {
+    if (!panel.open || event.defaultPrevented || event.isComposing) return;
     if (event.key === "Escape") {
       event.preventDefault();
       panel.close();
@@ -92,6 +92,9 @@
   });
   document.addEventListener("focusin", event => {
     if (panel.open && !panel.contains(event.target)) first.focus();
+  }, true);
+  document.addEventListener("pointerdown", event => {
+    if (panel.open && !panel.contains(event.target)) event.preventDefault();
   }, true);
   document.addEventListener("click", event => {
     if (panel.open && !panel.contains(event.target)) {

@@ -92,6 +92,8 @@ async function preferences(page, language) {
     const r = e.getBoundingClientRect();
     return !e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
   }));
+  await page.mouse.click(2, 2);
+  assert(await panel.locator('button[autofocus]').evaluate(e => e === document.activeElement));
   await scan(page, 'settings');
   await page.keyboard.press('Tab');
   assert(await size.evaluate(e => e === document.activeElement));

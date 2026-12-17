@@ -1,8 +1,6 @@
 name: Production screen readers
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/commission-review]
 permissions:
   contents: read
 jobs:
@@ -10,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025]
+        os: [macos-15, windows-2025]
         group: [en, he]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 22
@@ -29,9 +27,17 @@ jobs:
       - run: npx guidepup setup --ci
       - run: npx guidepup install
       - if: runner.os == 'Windows'
-        run: npx playwright install chromium
+        run: npx playwright install chromium firefox
       - if: runner.os == 'Windows'
-        run: npx playwright test --headed --workers=1 --retries=0 --reporter=list --timeout=120000
+        run: npx playwright test --headed --workers=1 --retries=1 --reporter=list --timeout=120000
+        env:
+          GROUP: ${{ matrix.group }}
+      - if: runner.os == 'macOS'
+        run: node safari.cjs
+        env:
+          GROUP: ${{ matrix.group }}
+      - if: always()
+        run: node statement.cjs
         env:
           GROUP: ${{ matrix.group }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
