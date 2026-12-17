@@ -1,41 +1,99 @@
-const {screenReaderTest:test}=require('@guidepup/playwright');
-const {appendFileSync}=require('node:fs');
-const {NVDAKeyCodeCommands}=require('@guidepup/guidepup');
-test('Compare native focus restoration on the public menu',async({screenReader:reader,page})=>{
- test.setTimeout(420000);
- for(const mode of ['baseline','explicit-modal','delay','delay300','prevent','hidden','native-trigger','manual-focus','return-before','nonmodal','baseline']){
-  await page.goto('https://mesikalabs.com/');
-  await page.locator('#access-open').waitFor();
-  await page.evaluate(mode=>{
-   const b=document.querySelector('#access-open'),d=document.querySelector('#access-panel');
-   if(mode==='explicit-modal') d.setAttribute('aria-modal','true');
-   if(mode.startsWith('delay')||mode==='prevent')d.addEventListener('cancel',e=>{
-     e.preventDefault();if(mode==='prevent')d.close();else setTimeout(()=>d.close(),mode==='delay'?50:300);
-   });
-   if(mode==='native-trigger')b.onclick=()=>{b.focus();setTimeout(()=>d.showModal(),150)};
-   if(mode==='manual-focus')b.onclick=()=>{d.showModal();d.querySelector('button').focus()};
-   if(mode==='return-before')d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();d.close();b.focus()}});
-   if(mode==='nonmodal'||mode==='hidden'){
-     d.setAttribute('aria-modal','true');
-     const siblings=[...document.body.children].filter(x=>x!==d);
-     b.onclick=()=>{d.show();if(mode==='hidden')siblings.forEach(x=>x.setAttribute('aria-hidden','true'))};
-     d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(mode==='hidden')siblings.forEach(x=>x.removeAttribute('aria-hidden'));d.close();b.focus()}});
-   }
-  },mode);
-  const trigger=page.locator('#access-open');
-  for(let i=0;i<14&&!await trigger.evaluate(e=>e===document.activeElement);i++)await page.keyboard.press('Tab');
-  await page.waitForTimeout(450);
-  await reader.perform(NVDAKeyCodeCommands.reportCurrentFocus);
-  await reader.press('Enter');await page.waitForTimeout(600);
-  if(mode!=='close-click')for(let i=0;i<6;i++)await page.keyboard.press('Tab');
-  await page.waitForTimeout(400);
-  await reader.clearSpokenPhraseLog();
-  if(mode==='native-key')await page.keyboard.press('Escape');else await reader.press(mode==='close-click'?'Enter':'Escape');
-  await page.waitForTimeout(650);
-  const speech=await reader.spokenPhraseLog();
-  const actual=await page.evaluate(()=>document.activeElement.id);
-  await reader.perform(NVDAKeyCodeCommands.reportCurrentFocus);
-  const row={mode,speech,actual,final:await reader.lastSpokenPhrase()};
-  appendFileSync('announcements.jsonl',JSON.stringify(row)+'\n');
- }
+const { screenReaderTest: test } = require('@guidepup/playwright');
+const { NVDAKeyCodeCommands } = require('@guidepup/guidepup');
+const { expect } = require('@playwright/test');
+const { appendFileSync, existsSync, readFileSync } = require('node:fs');
+
+const hosts = ['', 'brainmarshal.', 'smartpiece.', 'auratv.', 'pureshot.', 'climbos.', 'storagecleaner.'];
+const entries = hosts.map(host => host + 'mesikalabs.com/').concat('mesikalabs.com/word-trail/');
+const hebrew = process.env.GROUP === 'he';
+const urls = entries.map(entry => 'https://' + entry.replace('/', hebrew ? '/he/' : '/'));
+if (!hebrew) urls.push('https://auratv.mesikalabs.com/ko/privacy/');
+
+test('Keyboard and spoken feedback on public sites', async ({ screenReader: reader, page, browser }, testInfo) => {
+  test.setTimeout(480000);
+  await page.route('**/assets/preferences.js*', route => route.fulfill({path:'../../assets/preferences.js'}));
+  const results = 'announcements.jsonl';
+  // A reader can time out during startup on a hosted desktop. Keep every
+  // attempt and only revisit pages for which the first run has no pass.
+  const passed = new Set();
+  if (testInfo.retry && existsSync(results)) {
+    for (const line of readFileSync(results, 'utf8').trim().split('\n').filter(Boolean)) {
+      const result = JSON.parse(line);
+      if (result.passed) passed.add(result.url);
+    }
+  }
+  const failures = [];
+  for (const url of urls) {
+    if (passed.has(url)) continue;
+    const row = { url, attempt: testInfo.retry + 1, reader: reader.name, browser: 'Chromium', version: reader.version, chromium: browser.version(), steps: [] };
+    // Ask the reader for keyboard focus explicitly. The first utterance after
+    // opening or closing a modal can belong to the previous virtual buffer.
+    async function report(action, locator) {
+      await expect(locator).toBeFocused({ timeout: 2500 });
+      await page.waitForTimeout(350);
+      await reader.perform(NVDAKeyCodeCommands.reportCurrentFocus);
+      const speech = await reader.lastSpokenPhrase();
+      row.steps.push({ action, speech });
+      console.log(action, speech);
+      return speech;
+    }
+    try {
+      console.log(url);
+      const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
+      expect(response.ok()).toBeTruthy();
+      await page.bringToFront();
+      const trigger = page.locator('#access-open');
+      await expect(trigger).toBeVisible();
+      row.title = await page.title();
+      for (let n = 0; n < 14 && !(await trigger.evaluate(e => e === document.activeElement)); n++) {
+        await page.keyboard.press('Tab');
+      }
+      const launch = await report('launcher', trigger);
+      await reader.press('Enter');
+      row.opening = await reader.lastSpokenPhrase();
+      const panel = page.locator('#access-panel');
+      await expect(panel).toBeVisible();
+      await report('close', panel.locator('button[autofocus]'));
+      await page.keyboard.press('Tab');
+      const size = await report('size', panel.locator('select'));
+      const box = panel.locator('[name=contrast]');
+      await page.keyboard.press('Tab');
+      const contrast = await report('contrast', box);
+      await page.keyboard.press('Space');
+      await expect(box).toBeChecked();
+      const checked = await report('enabled', box);
+      await page.keyboard.press('Space');
+      await expect(box).not.toBeChecked();
+      for (const name of ['links', 'motion']) {
+        await page.keyboard.press('Tab');
+        await report(name, panel.locator('[name=' + name + ']'));
+      }
+      await page.keyboard.press('Tab');
+      await report('reset', panel.locator('button[type=button]'));
+      await page.keyboard.press('Tab');
+      await report('statement', panel.locator('a'));
+      await reader.clearSpokenPhraseLog();
+      await reader.press('Escape');
+      await page.waitForTimeout(650);
+      row.closing = await reader.spokenPhraseLog();
+      const skipLabel = await page.locator('a[href="#content"]').first().textContent();
+      const closingSpeech = row.closing.join(' ');
+      expect(closingSpeech).not.toContain(skipLabel.trim());
+      const returned = await report('returned', trigger);
+      const label = (await trigger.innerText()).trim();
+      expect(launch).toContain(label);
+      expect(returned).toContain(label);
+      expect(size).toContain(await panel.locator('label').first().evaluate(e => e.firstChild.textContent.trim()));
+      expect(contrast).toContain((await box.locator('..').textContent()).trim());
+      expect(checked).not.toBe(contrast);
+      row.passed = true;
+    } catch (error) {
+      row.error = error.message;
+      failures.push(url);
+      console.error(url, row.error);
+    } finally {
+      appendFileSync(results, JSON.stringify(row) + '\n');
+    }
+  }
+  expect(failures).toEqual([]);
 });

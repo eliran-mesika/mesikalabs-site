@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2025]
-        group: [en]
+        group: [en, he]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 22
     defaults:
