@@ -19,8 +19,9 @@
     .terms-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .terms-page footer { margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 1px solid currentColor; }
   </style>
-  <link rel="stylesheet" href="/assets/accessibility.css">
-</head>
+  <link rel="stylesheet" href="/assets/accessibility.css?v=3">
+  <script defer src="/assets/preferences.js"></script>
+  </head>
 <body>
   <a class="access-skip" href="#content">דילוג לתוכן</a>
   <div class="terms-page">
@@ -28,6 +29,10 @@
       <nav aria-label="ניווט">
         <a href="/he/" lang="en" dir="ltr">MesikaLabs</a>
         <a href="../">בעקבות המילים</a>
+        <button id="access-open" type="button" hidden aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.8"/><circle cx="12" cy="6.2" r="1.4" fill="currentColor" stroke="none"/><path d="M6 9l6 1 6-1m-6 1v4m-3 4 3-4 3 4"/></svg>
+          נגישות
+        </button>
       </nav>
     </header>
 

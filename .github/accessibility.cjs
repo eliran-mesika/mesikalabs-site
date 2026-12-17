@@ -25,6 +25,19 @@ async function interact(page) {
   if (await next.isVisible()) {
     const count = await page.locator('.showcase template').count() + 1;
     for (let i = 1; i <= count; i++) {
+      const slide = page.locator('.showcase .feature:not([inert])');
+      const clip = slide.locator('[data-demo]');
+      if (await clip.count()) {
+        const url = await clip.getAttribute('href');
+        const description = page.locator('.clip-list a[href="' + url + '"] + span');
+        assert.equal(await description.count(), 1);
+        await clip.press('Enter');
+        await page.locator('#player[open]').waitFor();
+        assert.equal(await page.locator('#clip-title').textContent(), await slide.getAttribute('data-name'));
+        assert.equal(await page.locator('#player p').textContent(), await description.textContent());
+        await page.keyboard.press('Escape');
+        assert(await clip.evaluate(el => el === document.activeElement));
+      }
       await next.press('Enter');
       await page.waitForTimeout(80);
       assert.equal(await page.locator('.showcase .feature:not([inert])').count(), 1);
@@ -46,6 +59,69 @@ async function interact(page) {
     await dialog.waitFor({ state: 'hidden' });
     assert(await trigger.evaluate(el => el === document.activeElement), selector + ' lost focus');
   }
+}
+
+async function preferences(page, language) {
+  const open = page.locator('#access-open');
+  const panel = page.locator('#access-panel');
+  const size = panel.locator('select');
+  const target = (language === 'en' ? '' : '/' + language) + '/accessibility/';
+  const textSize = () => page.locator('h1').evaluate(e => parseFloat(getComputedStyle(e).fontSize));
+  const original = await textSize();
+  await page.evaluate(() => scrollTo(0, 0));
+  const box = await open.boundingBox();
+  assert(box && box.y >= 0 && box.y + box.height <= 720 && box.height >= 44);
+  await open.press('Enter');
+  await panel.waitFor();
+  assert.equal(await panel.locator('a').getAttribute('href'), target);
+  assert(await panel.locator('button[autofocus]').evaluate(e => e === document.activeElement));
+  await scan(page, 'settings');
+  await page.keyboard.press('Tab');
+  assert(await size.evaluate(e => e === document.activeElement));
+  await size.selectOption('2');
+  for (const name of ['contrast', 'links', 'motion']) {
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Space');
+    assert(await panel.locator('[name="' + name + '"]').isChecked());
+    assert(await page.locator('html').evaluate((el, n) => el.hasAttribute('data-' + n), name));
+  }
+  assert(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  await page.keyboard.press('Escape');
+  await panel.waitFor({ state: 'hidden' });
+  assert(await open.evaluate(el => el === document.activeElement));
+  assert(Math.abs(await textSize() - original * 2) < 0.1);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '200% narrow');
+  assert(await page.evaluate(() => {
+    const targets = [...document.querySelectorAll('header a, #access-open, .intro, .switcher, .conversion a, .actions a, .switch a')]
+      .filter(el => el.offsetWidth && !el.closest('[inert]'));
+    return targets.every((el, i) => {
+      const a = el.getBoundingClientRect();
+      return a.left >= -1 && a.right <= innerWidth + 1 && targets.slice(i + 1).every(other => {
+        if (el.contains(other) || other.contains(el)) return true;
+        const b = other.getBoundingClientRect();
+        return Math.min(a.right, b.right) <= Math.max(a.left, b.left) + 1 ||
+          Math.min(a.bottom, b.bottom) <= Math.max(a.top, b.top) + 1;
+      });
+    });
+  }), 'Overlapping controls or text at 200%');
+  await scan(page, '200% high contrast');
+  await page.reload();
+  await page.evaluate(() => document.fonts.ready);
+  assert(await page.locator('html[data-motion][data-links][data-contrast][data-enlarged]').count());
+  assert(Math.abs(await textSize() - original * 2) < 0.1);
+  assert(await page.locator('header a, main a').first().evaluate(e =>
+    getComputedStyle(e).textDecorationLine.includes('underline')));
+  await open.click();
+  assert.equal(await size.inputValue(), '2');
+  await panel.locator('button[type=button]').click();
+  assert.equal(await size.inputValue(), '1');
+  assert.equal(await panel.locator(':checked:not(option)').count(), 0);
+  await panel.locator('button[autofocus]').press('Enter');
+  await panel.waitFor({ state: 'hidden' });
+  assert.equal(await textSize(), original);
+  assert(await page.evaluate(() => !localStorage.getItem('mesikalabs.accessibility.v1')));
+  await page.keyboard.press('Tab');
+  assert(!await panel.evaluate(el => el.contains(document.activeElement)));
 }
 
 async function check(browser, route, locale) {
@@ -85,6 +161,7 @@ async function check(browser, route, locale) {
       await page.emulateMedia({ colorScheme: 'dark' });
       await scan(page, language + ' dark');
     }
+    await preferences(page, language);
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.addStyleTag({ content: 'html { font-size: 200% !important }' });
     await page.waitForTimeout(100);

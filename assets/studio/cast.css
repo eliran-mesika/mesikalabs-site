@@ -48,7 +48,7 @@ dialog button {
 }
 dialog p {
   margin-top: 10px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -81,6 +81,6 @@ body:has(dialog[open]) {
   }
   dialog p {
     margin: 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 }

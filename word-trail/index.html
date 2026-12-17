@@ -11,10 +11,10 @@
       href="/assets/studio/trail-yaara.avif"
       fetchpriority="high"
     />
-    <link rel="stylesheet" href="/assets/studio/studio.css" />
-    <link rel="stylesheet" href="/assets/studio/moment.css?v=2" />
-    <link rel="stylesheet" href="/assets/studio/cast.css" />
-    <link rel="stylesheet" href="/assets/studio/trail.css?v=2" />
+    <link rel="stylesheet" href="/assets/studio/studio.css?v=3" />
+    <link rel="stylesheet" href="/assets/studio/moment.css?v=3" />
+    <link rel="stylesheet" href="/assets/studio/cast.css?v=3" />
+    <link rel="stylesheet" href="/assets/studio/trail.css?v=3" />
     <link rel="preload" href="/assets/studio/anton.woff2" as="font" type="font/woff2" crossorigin />
     <title>Word Trail | A Hebrew word adventure by MesikaLabs</title>
     <meta
@@ -53,7 +53,8 @@
         "installUrl": "https://apps.apple.com/il/app/id6838693878"
       }
     </script>
-    <link rel="stylesheet" href="/assets/accessibility.css">
+    <link rel="stylesheet" href="/assets/accessibility.css?v=3">
+    <script defer src="/assets/preferences.js"></script>
   </head>
   <body data-game="word">
     <a class="skip" href="#content">Skip to content</a>
@@ -87,7 +88,11 @@
               <path d="M2 12h20" /></svg
             >עברית</a
           >
-        </nav>
+          <button id="access-open" type="button" hidden aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.8"/><circle cx="12" cy="6.2" r="1.4" fill="currentColor" stroke="none"/><path d="M6 9l6 1 6-1m-6 1v4m-3 4 3-4 3 4"/></svg>
+          Accessibility
+        </button>
+      </nav>
       </div>
     </header>
     <main id="content" tabindex="-1">
@@ -102,7 +107,7 @@
           <div class="wrap spread">
             <div class="intro">
               <p class="cast-name">Yaara</p>
-              <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h2>
+              <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail"><span class="spoken">Word Trail</span><span aria-hidden="true" class="visual">Word <span>Trail</span></span></h2>
               <p class="hook">One Hebrew word. <span>Ten new recruits.</span></p>
             </div>
             <picture class="portrait"
@@ -192,7 +197,7 @@
             <div class="wrap spread">
               <div class="intro">
                 <p class="cast-name">Uri</p>
-                <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h2>
+                <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail"><span class="spoken">Word Trail</span><span aria-hidden="true" class="visual">Word <span>Trail</span></span></h2>
                 <p class="hook">One Hebrew word. <span>Ten new recruits.</span></p>
               </div>
               <picture class="portrait"
@@ -246,7 +251,7 @@
             <div class="wrap spread">
               <div class="intro">
                 <p class="cast-name">Tamar</p>
-                <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h2>
+                <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail"><span class="spoken">Word Trail</span><span aria-hidden="true" class="visual">Word <span>Trail</span></span></h2>
                 <p class="hook">One Hebrew word. <span>Ten new recruits.</span></p>
               </div>
               <picture class="portrait"
@@ -305,7 +310,7 @@
             <div class="wrap spread">
               <div class="intro">
                 <p class="cast-name">Noa</p>
-                <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail">Word <span>Trail</span></h2>
+                <h2 class="wordmark" lang="en" dir="ltr" aria-label="Word Trail"><span class="spoken">Word Trail</span><span aria-hidden="true" class="visual">Word <span>Trail</span></span></h2>
                 <p class="hook">One Hebrew word. <span>Ten new recruits.</span></p>
               </div>
               <picture class="portrait"
@@ -386,6 +391,15 @@
           <span class="announcement" role="status" aria-atomic="true"></span>
         </div>
       </section>
+      <details class="wrap clip-list">
+        <summary>Silent gameplay clips and descriptions</summary>
+        <ul>
+          <li><a href="/assets/studio/trail/yaara.mp4">Yaara</a> — <span>The player chooses <bdi lang="he">מחסה</bdi> (shelter) to protect a chick from hail. The squad grows from 5 to 15 and advances toward the enemies.</span></li>
+          <li><a href="/assets/studio/trail/uri.mp4">Uri</a> — <span>The player chooses <bdi lang="he">מחסה</bdi> (shelter) to protect a chick from hail. The squad grows from 5 to 15 and advances toward the enemies.</span></li>
+          <li><a href="/assets/studio/trail/tamar.mp4">Tamar</a> — <span>The player chooses <bdi lang="he">מחסה</bdi> (shelter) to protect a chick from hail. The squad grows from 5 to 15 and advances toward the enemies.</span></li>
+          <li><a href="/assets/studio/trail/noa.mp4">Noa</a> — <span>The player chooses <bdi lang="he">מחסה</bdi> (shelter) to protect a chick from hail. The squad grows from 5 to 15 and advances toward the enemies.</span></li>
+        </ul>
+      </details>
       <noscript
         ><nav class="wrap clips" aria-label="Watch gameplay · 10s">
           Watch gameplay · 10s <a href="/assets/studio/trail/yaara.mp4">Yaara</a>
@@ -521,9 +535,9 @@
                 alt="A Hebrew word gate with Noa. Open the full screen." /></picture
           ></a></section
       ></template>
-      <dialog id="player" aria-labelledby="clip-title">
+      <dialog id="player" aria-labelledby="clip-title" aria-describedby="clip-info">
         <form method="dialog"><strong id="clip-title">Word Trail</strong><button>Close</button></form>
-        <video controls playsinline preload="none" aria-describedby="clip-info"></video>
+        <video aria-labelledby="clip-title" controls playsinline preload="none" aria-describedby="clip-info"></video>
         <p id="clip-info">In this silent Hebrew clip, the player chooses <bdi lang="he">מחסה</bdi> (shelter) to protect a chick from hail. The squad grows from 5 to 15.</p>
         <a hidden data-fallback>Open the clip</a>
       </dialog>
@@ -542,7 +556,7 @@
         <a href="/he/word-trail/terms/" hreflang="he">Terms (Hebrew)</a> <a class="access-link" href="/accessibility/">Accessibility statement</a>
       </nav>
     </footer>
-    <script defer src="/assets/studio/showcase.js"></script>
-    <script defer src="/assets/studio/cast.js"></script>
+    <script defer src="/assets/studio/showcase.js?v=3"></script>
+    <script defer src="/assets/studio/cast.js?v=3"></script>
   </body>
 </html>

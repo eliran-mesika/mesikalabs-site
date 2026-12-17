@@ -26,6 +26,12 @@
     if (!trigger || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     player.querySelector("#clip-title").textContent = trigger.closest(".feature").dataset.name;
+    const description = document.querySelector('.clip-list a[href="' + trigger.getAttribute("href") + '"]');
+    const summary = document.getElementById(video.getAttribute("aria-describedby"));
+    if (description) {
+      player.querySelector("#clip-title").textContent = description.textContent;
+      summary.replaceChildren(description.nextElementSibling.cloneNode(true));
+    }
     fallback.href = trigger.href;
     player.showModal();
     if (video.src !== trigger.href || video.error) {

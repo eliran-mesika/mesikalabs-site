@@ -32,7 +32,7 @@
   --display: Anton, Impact, sans-serif;
   --font: system-ui, -apple-system, sans-serif;
   scrollbar-color: var(--soft) var(--ink);
-  font: 16px/1.55 var(--font);
+  font: 1rem/1.55 var(--font);
   background: var(--ink);
   color: var(--white);
   font-variant-numeric: tabular-nums;
@@ -140,7 +140,7 @@ a:hover {
 }
 .brand {
   gap: 10px;
-  font-size: 24px;
+  font-size: 1.5rem;
   line-height: 1;
   letter-spacing: -0.035em;
   font-weight: 850;
@@ -154,7 +154,7 @@ a:hover {
 }
 .nav {
   gap: 34px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .nav a,
 .foot nav a {
@@ -216,7 +216,7 @@ a:hover {
   padding: 10px 0;
   min-height: 44px;
   gap: 9px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .watch:hover,
 .text-link:hover {
@@ -241,12 +241,12 @@ h3 {
   text-wrap: balance;
 }
 h2 {
-  font-size: 46px;
+  font-size: 2.875rem;
   letter-spacing: -0.035em;
   font-weight: 850;
 }
 h3 {
-  font-size: 24px;
+  font-size: 1.5rem;
   letter-spacing: -0.02em;
 }
 :lang(he):is(h1, h2, h3) {
@@ -259,7 +259,7 @@ p {
 .foot {
   padding-block: 34px;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--soft);
   flex-wrap: wrap;
 }
@@ -271,7 +271,7 @@ p {
   font-weight: bold;
 }
 .foot .brand {
-  font-size: 19px;
+  font-size: 1.1875rem;
   letter-spacing: 0;
 }
 .foot .brand svg {
@@ -279,7 +279,7 @@ p {
 }
 .platform {
   font-weight: 600;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--soft);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -321,14 +321,14 @@ p {
     gap: 10px;
   }
   .brand {
-    font-size: 20px;
+    font-size: 1.25rem;
     gap: 7px;
   }
   .brand svg {
     width: 33px;
   }
   .nav {
-    font-size: 14px;
+    font-size: 0.875rem;
     gap: 14px;
   }
   .locale {
@@ -339,13 +339,13 @@ p {
     display: none;
   }
   h2 {
-    font-size: 32px;
+    font-size: 2rem;
   }
   h3 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   .cta {
-    font-size: 15px;
+    font-size: 0.9375rem;
     min-height: 50px;
     padding: 12px 15px;
     gap: 8px;
@@ -368,7 +368,7 @@ p {
     display: none;
   }
   .brand {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 }
 

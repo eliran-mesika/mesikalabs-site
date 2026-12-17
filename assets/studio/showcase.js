@@ -69,7 +69,7 @@
     function tick(time) {
       const t = Math.max(0, (time - start) / 1000);
       position = selected + (offset + speed * t) * Math.exp(-22 * t);
-      if (reduced.matches || t > 0.48 || (t > 0.1 && Math.abs(selected - position) < 0.0005)) {
+      if (document.documentElement.hasAttribute("data-motion") || reduced.matches || t > 0.48 || (t > 0.1 && Math.abs(selected - position) < 0.0005)) {
         position = selected;
         animation = 0;
       } else animation = requestAnimationFrame(tick);
@@ -147,6 +147,13 @@
   }
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
     root.addEventListener(type, finish);
+  // Detect browser text-only zoom independently of the saved preference.
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(() => {
+      root.classList.toggle("reflow", parseFloat(getComputedStyle(root).fontSize) > 18);
+    });
+    observer.observe(root);
+  }
   root.classList.add("ready");
   controls.hidden = false;
 })();
